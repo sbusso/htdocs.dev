@@ -59,6 +59,8 @@ export function topicLabel(tag: string) {
 }
 
 export const notes: Record<string, string> = {
+  "what-is-claude-cowork-and-how-it-can-help-you-get-more-done":
+    "One file is a duplicate. Two legitimate invoices have the same amount. Would a colleague catch both on the next run?",
   "personal-agentic-os-who-will-own-the-personal-knowledge-layer":
     "If you switch AI providers tomorrow, what happens to everything your assistant knows about you?",
   "from-conductor-to-orchestrator-a-practical-guide-to-multi-agent-coding-in-2026":

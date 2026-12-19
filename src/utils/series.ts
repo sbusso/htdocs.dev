@@ -10,7 +10,7 @@ export const series = [
     articles: [
       [
         "after-the-browser",
-        "Start with the interface. What does a user agent need from an API?",
+        "Follow an order through a timeout. How can an agent tell whether it went through?",
       ],
       [
         "the-claw-code-story-whats-the-harness",
@@ -39,7 +39,7 @@ export const series = [
       ],
       [
         "a-machine-per-agent",
-        "Compare the costs of a shared kernel and a separate virtual machine.",
+        "Run one test in two environments and check what survives teardown.",
       ],
     ],
   },

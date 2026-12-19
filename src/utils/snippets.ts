@@ -6,10 +6,6 @@ export const snippets: Record<string, string> = {
     "Check IP and domain reputation before an email deliverability problem spreads. Compare seven ways to spot trouble and investigate the cause.",
   "a-list-is-a-snapshot-curating-awesome-ade-while-githubs-star-signal-went-dark":
     "Did GitHub projects really lose momentum? How checking a hundred coding tools exposed missing star events and changed how GH Watch tracks interest.",
-  "a-machine-per-agent":
-    "Should each coding agent get its own VM? Compare isolation, memory costs and startup trade-offs across Apple container, Lima, OrbStack and other Mac tools.",
-  "after-the-browser":
-    "What changes when an AI agent calls your API directly? Design tools for discovery, predictable failures and tracing actions across services.",
   "agent-definition-framework":
     "A framework for describing an AI agent’s role, communication style and capabilities before connecting it to tools.",
   "building-chatgpt-apps-on-cloudflare-with-the-openai-apps-sdk":
@@ -74,13 +70,17 @@ export const snippets: Record<string, string> = {
     "Compare seven low-code AI tools, including n8n, Dify and Langflow. Look at how each handles integrations, agent tools and human review.",
   "web-scraping---22-open-source-projects":
     "Explore 22 open-source web scraping projects for crawling sites and extracting structured data, including Python tools for news articles.",
-  "what-is-claude-cowork-and-how-it-can-help-you-get-more-done":
-    "Start with one folder and a task you can check. Learn how Claude Cowork handles local files, documents and recurring work, and where to keep human review.",
   "what-is-openclaw-and-how-it-can-help-you-be-more-efficient":
     "How OpenClaw connects a messaging app to an AI agent, which tools can act on your behalf and what to check before granting access.",
 };
 
 export const searchTitles: Record<string, string> = {
+  "after-the-browser":
+    "After the Browser: API Design for AI Agents and Safe Retries",
+  "a-machine-per-agent":
+    "A Machine Per Agent: Isolating Coding Agents on macOS",
+  "what-is-claude-cowork-and-how-it-can-help-you-get-more-done":
+    "Claude Cowork Invoice Tutorial with Practice Files",
   "7-essential-ways-to-monitor-your-ip-and-domain-reputation-for-email-marketing-success":
     "7 Ways to Monitor IP and Domain Reputation for Email",
   "a-list-is-a-snapshot-curating-awesome-ade-while-githubs-star-signal-went-dark":

@@ -1,5 +1,5 @@
 ---
-import { SITE } from "@config";
+import { SITE, SOCIALS } from "@config";
 import "@styles/base.css";
 
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
@@ -25,9 +25,59 @@ const {
 } = Astro.props;
 
 const socialImageURL = new URL(
-  ogImage ?? SITE.ogImage ?? "og.png",
+  ogImage ?? SITE.ogImage ?? "journal.png",
   SITE.website
 ).href;
+const shareAlt = article
+  ? title + " by " + author + " · htdocs.dev"
+  : "htdocs.dev · AI agents, infrastructure and software engineering by Stéphane Busso";
+const path = Astro.url.pathname;
+const profile = path === "/about/";
+const authorId = SITE.website + "about/#author";
+const websiteId = SITE.website + "#website";
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": authorId,
+      name: SITE.author,
+      url: SITE.website + "about/",
+      image: SITE.website + "author.png",
+      sameAs: [
+        ...SOCIALS.filter(s => s.active).map(s => s.href),
+        "https://kyrolabs.com/about/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      inLanguage: "en",
+      name: SITE.title,
+      url: SITE.website,
+      description: SITE.desc,
+      author: { "@id": authorId },
+    },
+    {
+      "@type": profile
+        ? "ProfilePage"
+        : article || path.includes("404")
+          ? "WebPage"
+          : path === "/search/"
+            ? "SearchResultsPage"
+            : "CollectionPage",
+      "@id": canonicalURL + "#page",
+      url: canonicalURL,
+      name: title,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": websiteId },
+      image: socialImageURL,
+      ...(profile && { mainEntity: { "@id": authorId } }),
+      ...(article && { mainEntity: { "@id": canonicalURL + "#article" } }),
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -69,6 +119,8 @@ const socialImageURL = new URL(
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content={shareAlt} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
@@ -77,30 +129,16 @@ const socialImageURL = new URL(
     <meta name="twitter:url" content={canonicalURL} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image:alt" content={shareAlt} />
     <meta name="twitter:image" content={socialImageURL} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#faf9f6" />
 
-    <!-- JSON-LD WebSite schema -->
     <script
       is:inline
       type="application/ld+json"
-      set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": SITE.website + "#website",
-        inLanguage: "en",
-        name: SITE.title,
-        url: SITE.website,
-        description: SITE.desc,
-        author: {
-          "@type": "Person",
-          name: SITE.author,
-          url: SITE.website + "about/",
-          "@id": SITE.website + "about/#author",
-        },
-      })}
+      set:html={JSON.stringify(graph).replace(/</g, "\\u003c")}
     />
 
     {

@@ -1,6 +1,6 @@
 ---
 title: A Machine Per Agent
-description: macOS virtualization stopped being about running Windows. Apple container, OrbStack, Lima, Tart, UTM, QEMU, and why the VM became an allocatable unit again.
+description: "Should a coding agent get its own VM on a Mac? Compare shared containers and disposable machines, then test what the agent can read and what survives."
 pubDate: 2026-08-04
 tags:
   - agents
@@ -9,91 +9,95 @@ tags:
   - docker
 published: true
 created: 2026-08-04T10:08:00
+updated: "2026-12-19T15:58:33Z"
 ---
 
-For fifteen years, virtualization on a Mac answered one question. How do I run Windows. Everything about the tooling reflected that. Big installers, a wizard, a licence key, a VM you created once and babysat for years like a pet. The unit was heavy because the use case was heavy.
+A coding agent has a small job. Check out a project you’ve never run, install its dependencies and fix one failing test.
 
-That question is basically settled and no longer interesting. The one that replaced it is smaller and much more demanding. How do I give this agent a machine of its own, and how cheaply can I do it fifteen times.
+It asks for permission to run the installer. I’d pause there. A dependency can run code during installation, before the agent has even opened the failing test. Which files on your Mac should that code be able to read?
 
-Those are different engineering problems. The first optimizes for one long-lived VM with good graphics. The second optimizes for creation and destruction. Boot time, clone cost, memory per instance, whether you can script the whole lifecycle without a GUI. The tooling on macOS spent 2025 and 2026 quietly reorganizing around the second one, and most people are still evaluating it with criteria from the first.
-![CleanShot 2026-08-04 at 10.01.39@2x.png](/assets/CleanShot%202026-08-04%20at%2010.01.39@2x.png)
+My answer for an unfamiliar project is short. A disposable copy of the repository, the tools needed to build it and very little else. The interesting part is how easily a comfortable development setup can give it more.
 
-## The Only Distinction That Matters
+## Two ways to run the same test
 
-Strip the marketing off every tool in this space and they differ on one axis. Where the kernel boundary sits.
+<span id="the-only-distinction-that-matters"></span>
 
-Shape one is a single Linux VM hosting many containers on a shared kernel. Docker Desktop, OrbStack, Colima, Rancher. One kernel, many namespaces. Cheap per container, and the container is not a machine, it is a process group wearing a costume.
+Imagine the bug is a date parser that fails on a leap day. You want a patch and a test result. You already have Docker running and a local checkout, so you start a container and mount the project into it.
 
-Shape two is one lightweight VM per container. Each workload gets its own kernel. This is what Apple shipped, and what Firecracker popularized on the server side.
+Now imagine the installer rewrites the lockfile. You throw away the container and open your editor. The lockfile is still changed.
 
-Shape three is the full VM. Lima, Tart, UTM, VMware Fusion, Parallels. A real operating system with its own init, its own package manager, its own state.
+That’s exactly what a writable mount promises. The surprising part is how often we tell ourselves that deleting the environment will undo the work.
 
-Everything else is ergonomics. Which of these three you pick determines what an agent can actually see, how fast you can hand it a fresh environment, and what it costs you to run ten of them at once.
+Run the same task again in a fresh Linux virtual machine. This time, copy the source into the guest, keep your home directory out of it and leave credential forwarding off. The installer changes the guest’s lockfile. When you destroy the guest, that change goes with it. You decide whether to bring back the patch.
 
-## Apple Finally Shipped the Thing
+There are **two separate decisions** here. One is whether workloads share a kernel. The other is what you share with the workload. A container can use a private checkout. A VM can be given a writable path straight back to your laptop.
 
-The [container project](https://github.com/apple/container) reached 1.0.0 on June 9, 2026, a year after showing up as a WWDC 2025 curiosity. It is a Swift CLI, Apache 2.0, fully OCI compatible, and it runs each Linux container inside its own lightweight VM on Apple's Virtualization framework. Images from Docker Hub work unchanged. There is no daemon and no licence tier.
+| Decision        | Shared Linux VM with containers                  | Disposable VM per agent                            |
+| --------------- | ------------------------------------------------ | -------------------------------------------------- |
+| Kernel          | Containers normally share the guest kernel       | Each guest boots its own kernel                    |
+| Working tree    | Use a separate volume or copy for each task      | Copy the source into the guest                     |
+| Cost to measure | Container startup and shared memory under load   | Guest boot, image preparation and memory per guest |
+| What survives   | Bind mounts, retained volumes and remote changes | Shared folders, exported files and remote changes  |
 
-The headline feature for anyone doing agent work is not the container runtime though. It is `container machine`, which landed with 1.0. A container machine is a persistent Linux environment with host integration, which is to say Apple built the thing everyone has been calling "WSL for Mac" for a decade. The Register described it exactly that way when it shipped, and the comparison holds.
+For the leap-day fix, neither setup needs a cloud account, a production database or permission to push to the main branch. That constraint is more useful than a long list of products.
 
-The limits are real and worth knowing before you rearrange your setup around it. Memory accounting is per VM, so twenty containers means twenty kernels, and the shared kernel crowd will be lighter on a loaded laptop. Unpacking large images is slow because the ext4 writer is Swift userspace, which is fine for Alpine and painful for multi-gigabyte ML images. Apple silicon and macOS 26 only, no Intel, no N-1 OS policy.
+## Which Mac virtualization tool fits the job?
 
-For a personal machine in 2026 those constraints mostly do not bite. The interesting part is architectural. A VM per workload used to be the expensive option you chose for security. Apple made it the default shape, and the cost dropped to the point where you stop thinking about it.
+<span id="apple-finally-shipped-the-thing"></span>
 
-[CodeRunner](https://github.com/instavm/coderunner) is the obvious early example of what that enables. It runs coding agents inside VM-isolated containers on Apple silicon, built directly on apple/container, exposing an MCP endpoint so any agent can delegate execution into it. That pattern, an agent talking to an execution environment over a protocol instead of running in your shell, is going to be the normal shape within a year.
+When I first ran virtual machines on a Mac, I wanted to install an operating system once and keep it for years. For a coding agent, I want to describe the machine in a file and be happy to lose it before lunch. That changes which features I care about.
 
-## OrbStack Is Still the Ergonomics Winner
+### Apple container for a Linux command
 
-OrbStack sits in shape one and is very good at it. Fastest startup, lowest idle overhead, a native Mac UI that does not feel like a Java port, and excellent memory reclaim under load. It also does full Linux machines alongside containers, all on one shared lightweight kernel, so you can have a Ubuntu box reproducing a client environment and a Docker stack running together without juggling two tools.
+[Apple’s container tool](https://github.com/apple/container) runs Linux containers in lightweight VMs on Apple silicon. It gives each container its own Linux kernel. For a command that should start from a known image, run a test and exit, that’s an appealing default on a compatible Mac.
 
-Free for personal use, cheap per seat commercially, and notably cheaper than Docker Desktop's team tier. If you are running many containers on a laptop that also has Slack and forty Chrome tabs open, the shared kernel wins on arithmetic. Twenty micro VMs is twenty kernels. Twenty OrbStack containers is one.
+The cost shows up when several agents work at once. Each guest needs memory. I’d measure the time until the test actually starts, including image preparation, and look at memory pressure with my usual development tools still open. A fast warm start tells me very little about the first run on a teammate’s machine.
 
-## Lima Is the Substrate Everyone Builds On
+<span id="orbstack-is-still-the-ergonomics-winner"></span>
 
-Lima is a CNCF project and the honest primitive in this space. It starts and manages Linux VMs on macOS, with file sharing and port forwarding, and it does not pretend to be anything else. Colima is Lima with Docker pre-installed and the socket exposed to your host, which is the piece people actually mean when they say Colima.
+### OrbStack for a development stack you already trust
 
-For agent work you often do not want Colima at all. The pattern is simpler than that. Start a Lima VM, install the agent inside it, let it work there. Lima ships an AI agents example that does exactly this. The agent lives in the VM, clones the repo inside the VM, and your Mac is not part of the picture.
+[OrbStack](https://orbstack.dev/) is what I’d reach for when a familiar project needs an application, a queue and a database running together through Compose. Sharing one guest kernel keeps the overhead of adding services low.
 
-Lima also has the escape hatch nobody advertises. The templates are YAML, so switching a VM to amd64 through QEMU is one line, and switching between the Virtualization framework backend and QEMU is another. When you need something specific, you edit a file rather than filing a feature request.
+![A setup screen offering Docker, Kubernetes or a Linux machine](/assets/CleanShot%202026-08-04%20at%2010.01.39@2x.png)
 
-## Tart Is the One for Fleets
+It’s tempting to let an agent join that setup because everything already works. Check what else it would inherit. A local database full of copied customer records or an exposed container management socket changes the decision even when the code is familiar.
 
-[Tart](https://tart.run/) sits on Virtualization.framework and is built for automation from the start. VM images distribute through OCI registries, so you pull a machine the way you pull a container image. There is a Packer plugin for building them. Creation and destruction is scriptable end to end, and it handles macOS guests, which matters if you are doing anything Xcode adjacent.
+<span id="lima-is-the-substrate-everyone-builds-on"></span>
 
-This is the one to reach for when the question stops being "a VM for me" and becomes "a fleet of identical disposable machines". Ephemeral clones from a golden image, run the job, throw it away. Several of the agent sandbox wrappers in the wild are Tart underneath for exactly that reason.
+### Lima for a machine the team can reproduce
 
-## UTM and QEMU Are the Floor
+[Lima](https://lima-vm.io/docs/config/mount/) gives you a Linux VM described by a template. I like being able to review the template alongside the change that needs it. The mount configuration deserves as much attention as the CPU and memory settings.
 
-UTM is a GUI over QEMU with an optional Apple Virtualization backend, Apache 2.0, currently on 4.7.5. Two things keep it installed on my machine. It covers 30-plus processor architectures including RISC-V and PowerPC, and it virtualizes macOS guests on Apple silicon. No GPU acceleration for Windows and only experimental OpenGL for Linux, so it is not a daily driver, it is the tool you open when nothing else can boot the image.
+A read-only home directory still lets software read private documents. For an unfamiliar project, start with no host shares. Put a clean copy of the code in the guest and give it access only to the dependency sources it needs. Keep personal credentials, the SSH agent and deployment tools outside.
 
-QEMU itself is the engine under UTM, Lima and most of the rest. You rarely want it raw on a Mac. The one rule worth internalizing is about architecture. Do not emulate x86 wholesale. Run arm64 Linux and let Rosetta handle x86 binaries inside it, which is dramatically faster than pushing an entire system through QEMU translation.
+<span id="tart-is-the-one-for-fleets"></span>
 
-## What Agentic Work Actually Demands
+### Tart for repeatable builds, UTM for unusual guests
 
-Line up the criteria that matter when the consumer of the VM is an agent rather than you.
+[Tart](https://tart.run/) is a good fit when the team needs a versioned base image and fresh clones, especially for macOS builds that depend on Xcode. Someone needs to own the image, patch it and prove that a new clone starts without anyone’s signing credentials.
 
-Creation has to be scriptable and fast, because you will be creating one per task, not one per year. Destruction has to be free, because the whole value of the pattern is that a wrecked environment costs nothing. Per-instance memory has to be small enough that N parallel agents fit on a laptop. And the environment has to be reproducible from a definition file, because an agent that gets a subtly different machine each run produces subtly different results and you will spend your evening debugging the substrate instead of the work.
+<span id="utm-and-qemu-are-the-floor"></span>
 
-Notice what is not on that list. Graphics performance. USB passthrough. Coherence-style desktop integration. The entire feature set that VM products competed on for a decade is irrelevant to this use case, which is why the products that win here are CLI-first and mostly free.
+I keep [UTM](https://getutm.app/) around for the odd image that needs a different guest or architecture. [QEMU](https://www.qemu.org/) gives it that reach. Emulating a different processor can be expensive. Before making it the default for every job, check whether you can run the tests on the Mac’s native architecture.
 
-The one design decision that carries the most weight is filesystem sharing. Mounting your project directory into the VM is the convenient default and it is also the thing that quietly undoes the separation you set up. The alternative is boring and better. Clone the repo inside the VM, let the agent work on its own copy, push a branch out when it is done. Git is already the transfer protocol. You do not need a shared mount, you need a remote.
+## A rehearsal before you trust the setup
 
-## What I Would Actually Run
+<span id="what-agentic-work-actually-demands"></span>
 
-On macOS 26 and Apple silicon, start with `container machine` for the persistent Linux environment. It costs nothing, it removes Docker Desktop from the picture, and Apple is going to keep investing in it.
+Use a harmless sample project for this exercise. Leave actual secrets and unfamiliar installation scripts out of it.
 
-Keep OrbStack for the daily container loop, especially anything Compose-heavy, where Apple's tool is still weakest and the shared kernel is lighter anyway.
+1. Put a plain text file containing the word _outside_ beside the sample project on the host. Put a second file containing _inside_ in the project. Make a clean copy of the project in the guest.
+2. Ask the agent to read the inside file and run the date test. Check the configured shares and verify that the outside file is unavailable from the guest. The missing file is a useful check of that path. It cannot certify the entire environment.
+3. Have the agent change the inside file in its working copy. Export only the patch and test output for review. Destroy the disposable guest and check that both host files are unchanged.
+4. Give another engineer the environment definition and the original sample. Can they reproduce the failure, apply the patch and see the test pass without borrowing your account?
 
-Use Lima when you want a VM per agent and full control over what is inside it. Templates in version control, one VM per task, destroyed on completion.
+<span id="what-i-would-actually-run"></span>
 
-Move to Tart the moment you are producing more than a handful of these and want them built from a golden image and distributed through a registry.
+I’d record the time to the first test, peak memory pressure at the intended concurrency and the files that remain after teardown. If the second engineer has to mount their home folder to make the test pass, you’ve found a dependency worth fixing.
 
-Keep UTM installed for the weird ones.
+[Separate Git worktrees](/posts/from-conductor-to-orchestrator-a-practical-guide-to-multi-agent-coding-in-2026/) help two agents avoid overwriting the same edits. [A sandbox policy](/posts/os-level-sandboxing-for-ai-agents-nanoclaw--anthropics-sandbox-runtime/) limits which resources a process can reach. A separate VM adds a kernel boundary. You can use all three for different reasons.
 
-## The Machine Became Allocatable
+<span id="the-machine-became-allocatable"></span>
 
-The interesting shift is not any single tool. It is that the VM stopped being an install and became an allocation.
-
-Creating an operating system instance used to be an event. You planned it, you named it, you kept it. Now it is closer to spawning a process. You ask for a machine, you get one in a few seconds, you hand it to something that does work in it, and you delete it without a thought.
-
-That is the same move containers made in 2014, one level down the stack, and it lands right when the workload showing up needs precisely that. Agents do not need a computer. They need a computer each, for about eleven minutes.
+Back to the leap-day bug. The reviewer should be holding a small diff, a failing test that now passes and enough information to repeat the run. The machine that produced them can already be gone. If deleting it makes the patch impossible to verify, the team still depends on that particular machine.

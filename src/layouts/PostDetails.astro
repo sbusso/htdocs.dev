@@ -25,9 +25,7 @@ const { post } = Astro.props;
 
 const allPosts = await getCollection("blog");
 const sortedPosts = getSortedPosts(allPosts);
-const currentIndex = sortedPosts.findIndex(
-  p => slugifyStr(p.data.title) === slugifyStr(post.data.title)
-);
+const currentIndex = sortedPosts.findIndex(p => p.id === post.id);
 
 const prevPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : undefined;
 const nextPost =
@@ -60,11 +58,10 @@ const nextEssay =
   nextInSeries && sortedPosts.find(p => slugify(p.data) === nextInSeries[0]);
 
 const ogImageUrl = typeof ogImage === "string" ? ogImage : ogImage?.src;
-const ogUrl = new URL(
-  ogImageUrl ?? `/posts/${slugifyStr(title)}.png`,
-  SITE.website
-).href;
+const ogUrl = new URL(ogImageUrl ?? `/posts/${slug}.png`, SITE.website).href;
 
+const published = created instanceof Date ? created.toISOString() : created;
+const revised = updated && updated > published ? updated : undefined;
 const postUrl = canonicalURL ?? new URL(Astro.url.pathname, SITE.website).href;
 const summary = snippets[slug] ?? description;
 const byline = articleAuthor(author);
@@ -80,15 +77,16 @@ const person = {
 const articleJsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Article",
+  "@id": postUrl + "#article",
   headline: title,
   description: summary,
   inLanguage: "en",
-  mainEntityOfPage: postUrl,
+  mainEntityOfPage: { "@id": postUrl + "#page" },
   isPartOf: { "@id": SITE.website + "#website" },
   author: person,
   ...(original && { isBasedOn: original }),
-  datePublished: created,
-  ...(updated && { dateModified: updated }),
+  datePublished: published,
+  ...(revised && { dateModified: revised }),
   url: postUrl,
   image: ogUrl,
   publisher: {
@@ -127,8 +125,8 @@ const articleJsonLd = JSON.stringify({
         ],
       }).replace(/</g, "\\u003c")}
     />
-    <meta property="article:published_time" content={created} />
-    {updated && <meta property="article:modified_time" content={updated} />}
+    <meta property="article:published_time" content={published} />
+    {revised && <meta property="article:modified_time" content={revised} />}
     <script
       is:inline
       type="application/ld+json"
@@ -142,7 +140,14 @@ const articleJsonLd = JSON.stringify({
         <div>
           <div class="dateline">
             <a href="/posts/">← Articles</a><span aria-hidden="true">/</span>
-            <Datetime datetime={updated || created} size="lg" className="" />
+            <Datetime
+              datetime={revised || published}
+              revised={Boolean(
+                revised && revised.slice(0, 10) !== published.slice(0, 10)
+              )}
+              size="lg"
+              className=""
+            />
           </div>
           <h1 transition:name={slugifyStr(title)} class="article-title">
             {title}
@@ -264,6 +269,7 @@ const articleJsonLd = JSON.stringify({
   }
   .dateline {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.85rem;
     align-items: center;
     font:

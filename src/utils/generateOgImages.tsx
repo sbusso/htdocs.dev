@@ -4,40 +4,33 @@ import { type CollectionEntry } from "astro:content";
 import postOgImage from "./og-templates/post";
 import siteOgImage from "./og-templates/site";
 
-const fetchFonts = async () => {
-  // Regular Font
-  const fontFileRegular = await fetch(
-    "https://www.1001fonts.com/download/font/ibm-plex-mono.regular.ttf"
-  );
-  const fontRegular: ArrayBuffer = await fontFileRegular.arrayBuffer();
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 
-  // Bold Font
-  const fontFileBold = await fetch(
-    "https://www.1001fonts.com/download/font/ibm-plex-mono.bold.ttf"
-  );
-  const fontBold: ArrayBuffer = await fontFileBold.arrayBuffer();
-
-  return { fontRegular, fontBold };
-};
-
-const { fontRegular, fontBold } = await fetchFonts();
-
+// Satori needs static font faces. Resolve the same families used in the journal locally.
+const resolveFont = createRequire(import.meta.url).resolve;
 const options: SatoriOptions = {
   width: 1200,
   height: 630,
   embedFont: true,
   fonts: [
     {
-      name: "IBM Plex Mono",
-      data: fontRegular,
-      weight: 400,
-      style: "normal",
+      name: "Space",
+      data: readFileSync(
+        resolveFont(
+          "@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff"
+        )
+      ),
+      weight: 700,
     },
     {
-      name: "IBM Plex Mono",
-      data: fontBold,
+      name: "Newsreader",
+      data: readFileSync(
+        resolveFont(
+          "@fontsource/newsreader/files/newsreader-latin-600-normal.woff"
+        )
+      ),
       weight: 600,
-      style: "normal",
     },
   ],
 };

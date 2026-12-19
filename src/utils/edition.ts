@@ -20,16 +20,18 @@ export const prints: Partial<Record<string, Print>> = {
   "a-machine-per-agent": {
     art: "machine",
     caption:
-      "Each agent gets its own kernel and a workspace it can throw away.",
+      "A dedicated kernel still leaves you in charge of what the guest can read.",
     section: "Infrastructure",
     summary:
-      "Why I’m looking at virtual machines again, this time to give each coding agent a machine of its own.",
+      "An agent installs a dependency. You delete its container. Why is the lockfile on your Mac still changed?",
   },
   "after-the-browser": {
     art: "browser",
-    caption: "An agent can go straight to the API, skipping the browser.",
+    caption:
+      "An assistant needs the same evidence you’d look for in your order history.",
     section: "Interfaces",
-    summary: "What do you build when the first user of your API is an agent?",
+    summary:
+      "An agent orders a laptop. The reply never arrives. Is it safe to try again?",
   },
   "the-claw-code-story-whats-the-harness": {
     art: "harness",

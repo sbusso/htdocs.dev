@@ -6,6 +6,7 @@ import { SITE } from "@config";
 import "@styles/journal.css";
 interface Props {
   title: string;
+  seoTitle?: string;
   description: string;
   active?: "about" | "tags" | "search" | "projects" | "start";
   noIndex?: boolean;
@@ -17,7 +18,7 @@ const { title, description, active, eyebrow, intro } = Astro.props;
 
 <Layout
   noIndex={Astro.props.noIndex}
-  title={`${title} | ${SITE.title}`}
+  title={`${Astro.props.seoTitle ?? title} | ${SITE.title}`}
   description={description}
 >
   <Header activeNav={active} />

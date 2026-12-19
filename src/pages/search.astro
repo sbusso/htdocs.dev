@@ -4,6 +4,7 @@ import getSortedPosts from "@utils/getSortedPosts";
 import JournalPage from "@layouts/JournalPage.astro";
 import SearchBar from "@components/Search";
 import { articleEntry, topicLabel } from "@utils/journal";
+import { searchTitles, snippets } from "@utils/snippets";
 import { prints } from "@utils/edition";
 import { slugifyStr } from "@utils/slugify";
 
@@ -14,7 +15,14 @@ const searchList = await Promise.all(
     const { headings } = await post.render();
     return {
       ...entry,
-      description: post.data.description || "",
+      description: [
+        post.data.description,
+        snippets[entry.slug],
+        searchTitles[entry.slug],
+        entry.slug.replaceAll("-", " "),
+      ]
+        .filter(Boolean)
+        .join(" "),
       tags: [
         prints[entry.slug]?.section || "",
         ...post.data.tags.flatMap((t: string) => [

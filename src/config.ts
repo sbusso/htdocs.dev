@@ -5,12 +5,12 @@ export const SITE: Site = {
   author: "Stéphane Busso",
   desc: "Stéphane Busso’s engineering journal on AI agents, infrastructure and running software in production.",
   title: "htdocs.dev",
-  ogImage: "og.png",
+  ogImage: "journal.png",
   lightAndDarkMode: true,
   postPerPage: 10,
 };
 
-export const LOCALE = ["en-EN"];
+export const LOCALE = ["en-US"];
 
 export const LOGO_IMAGE = {
   enable: false,

@@ -1,5 +1,6 @@
 ---
-title: What Is Claude Cowork and How It Can Help You Get More Done
+title: How to Test Claude Cowork with Five Invoices
+postSlug: what-is-claude-cowork-and-how-it-can-help-you-get-more-done
 tags:
   - ai
   - claude
@@ -7,179 +8,105 @@ tags:
   - productivity
   - automation
   - knowledge-work
-description: A practical guide to Claude Cowork — Anthropic's desktop AI agent for knowledge workers. Learn how it automates document processing, file management, and multi-step workflows without writing a single line of code.
+description: "Try Claude Cowork with two practice folders. Spot duplicate invoices, flag missing dates and see whether a colleague can repeat the task without help."
 published: true
 created: 2026-03-28T22:22:00
+updated: "2026-12-19T15:58:33Z"
 ---
 
-![Claude Cowork Capabilities](/assets/claude-cowork-capabilities.png)
+Five files land in the invoice folder. By the time you open it, someone has already forwarded one of them a second time.
 
-You've probably seen the headlines: "Claude can now use your computer." Behind the clickbait, there's a genuinely useful product called Claude Cowork — and it's aimed squarely at people who *aren't* developers but still spend their days wrestling with documents, spreadsheets, research, and file management.
+You ask Claude Cowork for a payment list. It gives you five neat rows, each with a supplier, an invoice number and an amount. Every amount matches the document it came from. The list could still get a supplier paid twice.
 
-Here's the pitch: Claude Cowork is a desktop AI agent from Anthropic that can work with your local files, create documents, automate multi-step workflows, and even control applications on your Mac — all through a conversational interface. No terminal, no code, no technical setup required.
+That’s where I’d start a Cowork workshop. Give people a task where **a perfectly accurate transcription can produce the wrong decision**. Then give the folder to someone who missed the workshop.
 
-But the pitch doesn't capture the magnitude of the shift. Cowork isn't a slightly faster way to do your existing work. It's a fundamental reorganization of how knowledge work gets done — the same way spreadsheets didn't just make accounting faster, they changed what accountants could do.
+## What Claude Cowork does
 
-## How It Differs from Claude Code
+Cowork lets you give Claude a task involving files, ask it to work through several steps and get back a document or spreadsheet you can inspect. For this exercise the job is to reconcile invoices. The deliverable is a draft for a reviewer. Nobody gets paid.
 
-If Claude Code is built for developers (terminal, IDE, git, code), Claude Cowork is built for everyone else. It shares the same underlying Claude intelligence, but the interface and capabilities are oriented toward knowledge work rather than software engineering.
+<span id="how-it-differs-from-claude-code"></span>
 
-Claude Code operates as a short-session coding assistant: open terminal, describe task, get code. Claude Cowork enables long-running autonomous workflows: give it a complex task, and it works through it step by step — creating files, processing documents, organizing data, and coordinating multiple operations — while you do something else entirely.
+If you already use [Claude Code](/posts/how-to-use-claude-code/), the difference you’ll notice here is the starting point. Instead of opening a development environment, a finance colleague can start with a folder and describe the document they need. The hard part is agreeing what counts as an invoice.
 
-The key architectural differences: Cowork uses a folder-permission model (you grant it access to specific directories), runs within Apple's Virtualization Framework for security, and can spawn multiple Claude instances to handle independent subtasks concurrently.
+<span id="safety-and-control"></span>
 
-## What It Can Actually Do
+A word about access before you start. Choosing a local folder gives the app access to files on your computer. Cowork can process them in the cloud. Read [Anthropic’s current guidance on Cowork and permissions](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) and check your organization’s data rules before using real records. The files below contain only invented suppliers and amounts.
 
-### Document Processing at Scale
+## A first run you can check
 
-This is Cowork's sweet spot. Give it a folder of PDFs, Word documents, or spreadsheets and ask it to extract, transform, summarize, or reorganize the contents. "Read all the invoices in this folder, extract the vendor name, date, and total, and create a spreadsheet with the results." That's a single prompt that replaces an hour of manual data entry.
+<span id="getting-started"></span>
+<span id="what-it-can-actually-do"></span>
+<span id="document-processing-at-scale"></span>
+<span id="the-operations-manager"></span>
 
-It handles Word documents (.docx), Excel spreadsheets (.xlsx), PowerPoint presentations (.pptx), PDFs, CSVs, and more — not just reading them, but creating professional-quality output with proper formatting, tables of contents, charts, and styling.
+[Download the first practice folder](/exercises/cowork-invoices-a.zip) and unzip it. It contains five small text files. You can also follow along with a pencil using the table below.
 
-### File Organization and Management
+| File   | Supplier      | Invoice | Amount | Due date |
+| ------ | ------------- | ------- | -----: | -------- |
+| 01.txt | Juniper Paper | JP-41   |    €80 | 12 May   |
+| 02.txt | East Quay     | EQ-17   |   €120 | 16 May   |
+| 03.txt | Juniper Paper | JP-42   |    €80 | 19 May   |
+| 04.txt | East Quay     | EQ-17   |   €120 | 16 May   |
+| 05.txt | North Lamp    | NL-08   |    €45 | Missing  |
 
-"Go through my Downloads folder, categorize everything by type and project, move them into organized subfolders, and give me a summary of what you found." Cowork can read file contents and metadata to make intelligent decisions about organization, not just sort by file extension. It understands that a PDF titled "Q1 Budget Review" belongs in your Finance folder, not just in "PDFs."
+Start a fresh task. Use only the extracted practice folder. Leave email, browser access and accounting integrations out of the exercise. Ask for the result in the conversation so you can compare it with the original files.
 
-### Research and Report Generation
+> Prepare a draft invoice register from these five files. Show the supplier, invoice number, amount, due date and source filename for every entry. Flag possible duplicates and explain how you matched them. Keep missing information blank. Show the total for distinct invoices separately from anything ready for review. Leave all files unchanged. Do not send, approve or pay anything.
 
-Point Cowork at a collection of source documents and ask it to synthesize a report. It reads through the materials, extracts key findings, cross-references information, and produces a structured document — complete with proper formatting, citations, and an executive summary. Researchers, analysts, and consultants use this daily.
+If the task asks to open another folder or connect a service, stop and work out why. Everything it needs is in those five files.
 
-### Presentations and Visual Documents
+## The two €80 invoices are the catch
 
-Need a slide deck? Describe the topic, audience, and key points, and Cowork creates a PowerPoint presentation with proper layouts, speaker notes, and visual structure. Need to update an existing deck? It can read and modify .pptx files directly. Need a chart in your report? It generates Excel charts from data and embeds them.
+<span id="file-organization-and-management"></span>
 
-### Browser Automation
+The easy mistake is to add everything. That gives you €445. A more interesting mistake is to remove every repeated amount. Now a legitimate €80 invoice has disappeared.
 
-Through the Claude in Chrome extension, Cowork can navigate web pages, fill forms, extract data from dashboards, and automate browser-based workflows. When no dedicated integration exists for a web app, Cowork falls back to browser automation — clicking, typing, and reading the screen just like you would.
+I’d ask the reviewer to point to the two documents that justify each decision. East Quay’s EQ-17 appears in both 02.txt and 04.txt. Keep both filenames against one entry. Juniper Paper issued two different invoices, JP-41 and JP-42. Keep both entries.
 
-### Desktop Control
+That leaves **four distinct invoices worth €325**. North Lamp’s €45 belongs in that total. Its due date is unknown. If the review policy requires a date, the remaining three complete entries add up to €280. The reviewer still needs to confirm the duplicate before releasing anything.
 
-The computer-use capability lets Cowork interact with native macOS applications. It can open apps, navigate interfaces, click buttons, type text, and read screen content. This means it can work with applications that have no API or automation support — your accounting software, design tools, or industry-specific applications.
+Supplier and invoice number are a useful starting point for this exercise. In a real ledger, two documents with the same identifier and different amounts might be a correction, a credit note or an error. Hold the pair for a person to resolve. Deleting a file would destroy the evidence.
 
-## Your Day, Augmented: Real Scenarios
+## Now leave the room
 
-![Your Day, Augmented with Claude Cowork](/assets/cowork-daily-scenarios.png)
+<span id="your-day-augmented-real-scenarios"></span>
+<span id="the-productivity-multiplier-why-this-is-a-massive-opportunity"></span>
 
-The capability list sounds broad. Here's what it looks like in practice, for different roles.
+Here’s the part of the rollout I care about most. The colleague who enjoys experimenting has already learned the task. The next person may have missed the session because they were busy closing the books.
 
-### The Consultant
+Give the first colleague one job. Write a short handoff explaining how to open the folder, what makes an invoice distinct, which exceptions to flag and where to stop. Ask them to include one worked example. Then have them step away.
 
-**Monday morning, 8:00 AM.** You have a client deliverable due Wednesday: a market analysis report covering five competitors, with a SWOT analysis, pricing comparison, and strategic recommendations. The old way: two full days of research, writing, formatting, and slide creation.
+[Download the second practice folder](/exercises/cowork-invoices-b.zip). Give your colleague the new folder and the handoff. Let them choose their words. If they get stuck, write down the question before offering help. “Which folder can I share?” needs a different fix from “Does a repeated number mean a duplicate?”
 
-With Cowork:
+<details>
+<summary>Open the answer key after the second run</summary>
 
-*Hour 1:* "Search the web for the latest information on these five companies. For each, find their current pricing, recent product launches, funding history, and notable press coverage. Save your findings as structured notes in my Research folder."
+<p>Two suppliers both used number 104. Cedar Press and Harbour Print are separate suppliers, so keep both. Files 02.txt and 05.txt are copies of Harbour Print’s invoice. Cedar Press invoice 105 is missing its due date.</p>
 
-You go get coffee. When you come back, there are five research documents waiting — each one structured with consistent sections you can scan in seconds.
+<p>Five files represent four distinct invoices worth €300. Three have a due date and total €225. The €75 exception stays visible. Check that the draft names the files behind each decision and leaves the originals untouched.</p>
+</details>
 
-*Hour 2:* "Using the research notes you just created, write a market analysis report in Word format. Include a SWOT analysis for each competitor, a pricing comparison table, and three strategic recommendations. Use the client report template from my Templates folder."
+On the next reporting cycle, check whether the colleague can repeat the task, which decisions still need correcting and whether the reviewer can trace each entry back to a file. Count the time spent checking and fixing the draft alongside the time spent preparing it. If people go back to doing it manually, ask which step made that easier.
 
-You work on other client work while Cowork produces the draft. You spend 30 minutes reviewing and adjusting the narrative.
+## When to connect another tool
 
-*Hour 3:* "Convert the key findings from this report into a 12-slide presentation. Use the company PowerPoint template. Include a competitive landscape slide, a pricing comparison chart, and an executive summary slide with the three recommendations."
+<span id="the-dispatch-feature-work-while-youre-away"></span>
+<span id="projects-context-that-persists"></span>
+<span id="plugins-and-integrations"></span>
+<span id="browser-automation"></span>
+<span id="desktop-control"></span>
 
-By lunch, you have both a detailed report and a presentation deck. What used to take two days is done in a morning. The afternoon is yours for higher-value work — strategy sessions, client calls, business development.
+Save the instructions with the project when the team agrees on the rules. A recurring task is useful once someone owns the exceptions. Giving the assistant access to a shared mailbox adds a different decision. Which messages may it read, where may it save attachments and who can change those permissions?
 
-### The Operations Manager
+For a first integration, I’d let it prepare a draft in a review folder and keep the accounting system out of reach. If the team later wants the assistant to submit anything, [work through what happens when the service stops answering](/posts/after-the-browser/) before granting that permission.
 
-**Friday afternoon.** You need to reconcile expense reports from 40 team members, flag any that exceed policy limits, generate a summary for Finance, and update the tracking spreadsheet.
+<span id="the-consultant"></span>
+<span id="the-researcher"></span>
+<span id="the-marketing-manager"></span>
+<span id="research-and-report-generation"></span>
+<span id="presentations-and-visual-documents"></span>
+<span id="where-it-fits-in-the-ai-landscape"></span>
 
-*Step 1:* "Read all the PDFs in my Expense Reports folder. For each, extract the employee name, date, category, amount, and receipt image. Create a master spreadsheet with all entries sorted by employee."
+You can use the same test for a research summary or a client presentation. Give the assistant two versions of a source document. Can the next reader tell which one it used, and why?
 
-*Step 2:* "Compare each expense against our policy limits" — you provide the policy document — "and flag any that exceed the threshold. Add a 'Status' column with 'Approved', 'Needs Review', or 'Over Limit' for each entry."
-
-*Step 3:* "Generate a summary report for Finance showing total expenses by category, the flagged items, and a comparison to last month's figures."
-
-Three hours of manual cross-referencing, replaced by 20 minutes of Cowork execution and 10 minutes of review.
-
-### The Researcher
-
-You're working on a literature review and have 50 academic papers saved as PDFs. Reading and summarizing each one would take a week.
-
-"For each PDF in this folder, extract the title, authors, publication year, methodology, key findings, and conclusions. Create a summary document for each paper, then create a master document that synthesizes the common themes, identifies gaps in the literature, and suggests areas for further research."
-
-Cowork processes the papers one by one, building a structured understanding of the field. You review the summaries and synthesis — catching errors, adding nuance, refining the narrative. A week's work compressed into a day.
-
-### The Marketing Manager
-
-You need to produce a quarterly content report from data scattered across multiple sources: website analytics exports, social media CSV files, email campaign reports, and a Google Sheet with influencer tracking.
-
-"Read the analytics export, the social media CSVs, and the email campaign PDF reports. Combine the data into a single Excel dashboard with tabs for each channel, pivot tables showing month-over-month trends, and charts visualizing the key metrics. Then create a one-page executive summary in Word."
-
-The data processing, chart creation, and formatting that would have taken most of a day happens while you're in a meeting. You come back to a polished report that needs ten minutes of editing.
-
-## The Dispatch Feature: Work While You're Away
-
-One of Cowork's most powerful features is Dispatch. Start a task, tell Cowork to keep working, and walk away. Go to lunch, attend a meeting, or just focus on something else. Cowork continues executing autonomously, and you come back to completed work.
-
-This isn't theoretical — it's practical for tasks like "process these 200 receipts into a categorized spreadsheet" or "review these 30 research papers and create a summary document for each one." Tasks that would take you half a day finish while you're doing other things.
-
-The psychological impact is underrated. When you know that grunt work is being handled, you approach your focused work with less anxiety and more mental clarity. The cognitive load of "I still need to do that report" evaporates when you know it's being done right now.
-
-## Projects: Context That Persists
-
-The Projects feature lets you attach local folders, instructions, and context to named projects. Instead of re-explaining your preferences and file locations every session, you set up a project once — "Q1 Financial Reports" with its folder, formatting preferences, and standard templates — and every subsequent session starts with that context already loaded.
-
-This is particularly valuable for recurring work. Your weekly report project remembers where the data comes from, how the output should be formatted, and what distribution list it goes to. Your client deliverables project knows your template, your writing style, and the standard sections each report should include.
-
-Projects transform Cowork from "a tool you use" into "a workflow that runs." The setup cost is a few minutes; the ongoing time savings are permanent.
-
-## Plugins and Integrations
-
-Cowork supports plugins — installable bundles of MCP servers, skills, and tools that extend its capabilities. Connect to Slack for messaging, use specialized tools for image processing, link to project management platforms, or install community-built extensions for industry-specific workflows.
-
-The plugin ecosystem means Cowork's capabilities grow over time. As new integrations are built, you can add them without waiting for Anthropic to build native support. The Slack plugin alone opens up workflows like "summarize today's important messages and draft replies for my review" — combining Cowork's document intelligence with your communication channels.
-
-## The Productivity Multiplier: Why This Is a Massive Opportunity
-
-Let's quantify the impact. A typical knowledge worker spends their day roughly like this:
-
-**30% creating documents and presentations** — reports, decks, emails, proposals. Much of this is formatting, structuring, and templating work that doesn't require your unique expertise.
-
-**20% processing and organizing information** — reading documents, extracting data, compiling summaries, organizing files. Essential but mechanical.
-
-**15% communication overhead** — checking messages, writing updates, scheduling, coordinating. Necessary but interruptible.
-
-**15% research and analysis** — gathering information, comparing options, building understanding. Valuable, but the gathering phase is often the bottleneck.
-
-**20% high-value thinking** — strategy, decision-making, creative problem-solving, relationship building. The work only you can do.
-
-Cowork's impact is most dramatic in the first two categories and meaningful in the next two. Document creation time drops by 60-80% — you're editing and reviewing rather than writing from scratch. Information processing becomes largely automated. Research gathering happens in the background while you think.
-
-The net effect: your time available for high-value work roughly doubles. Over a month, that's 40+ hours freed for the thinking, creating, and relationship-building that actually drives outcomes in your career. Over a year, it's the equivalent of adding several months of focused creative work to your calendar.
-
-This isn't about working faster. It's about working on the right things, while Cowork handles the rest.
-
-## Safety and Control
-
-Anthropic built Cowork with several layers of safety:
-
-**Permission-based access** — Cowork asks before accessing new applications or folders. You explicitly approve what it can see and do.
-
-**Sandboxed execution** — Code runs in an isolated environment. Cowork can't accidentally (or intentionally) damage your system.
-
-**AI safety classifier** — Routine operations are automatically approved, while potentially destructive actions require explicit confirmation. Cowork won't delete your files without asking.
-
-**No financial actions** — Even with full desktop access, Cowork won't execute trades, send money, or make purchases. It will help you prepare a transaction, but the final click is always yours.
-
-## Getting Started
-
-Cowork is currently available as a research preview on macOS for Claude Pro ($20/month) and Max subscribers. Windows support launched in early 2026. You install the desktop app, sign in with your Claude account, select a folder to work in, and start describing tasks.
-
-The learning curve is minimal. If you can describe a task to a colleague, you can describe it to Cowork. Here's a suggested progression:
-
-**Week 1:** Start with single-file tasks. "Create a presentation about X." "Summarize this PDF." "Format this data as a spreadsheet." Get a feel for the quality of output and how to give effective instructions.
-
-**Week 2:** Graduate to multi-file workflows. "Read these five documents and create a comparison table." "Process all the invoices in this folder." Start using Projects to save context.
-
-**Week 3:** Set up recurring workflows. Create projects for your weekly report, monthly analysis, or regular deliverables. Use Dispatch for longer tasks.
-
-**Week 4:** Expand to browser and desktop automation. Connect plugins. Build workflows that span multiple tools and data sources. By now, you're not using Cowork for occasional tasks — it's an integrated part of how you work.
-
-## Where It Fits in the AI Landscape
-
-Claude Cowork occupies a unique space. It's not a chatbot (it takes real action on your files). It's not a developer tool (no code required). It's not a simple automation tool (it understands context, makes decisions, and handles ambiguity). It's closest to having a capable assistant sitting at your computer, able to do the work you'd otherwise do yourself.
-
-The people who will benefit most are those who currently spend significant time on document-heavy, repetitive knowledge work — and who recognize that the hours freed up are an opportunity to focus on the creative, strategic, and human work that AI can't replicate.
-
-For knowledge workers, the shift from "AI that talks about work" to "AI that does the work" isn't incremental. It's transformational. And Cowork is the most accessible entry point to that transformation available today.
+The most useful result of the second run might be a single line someone adds to the guide. _Two suppliers can use the same invoice number._ That line is what the first person knew and the second person needed. It’s also where I’d start [the next round of team training at Kyrolabs](https://kyrolabs.com/#training).

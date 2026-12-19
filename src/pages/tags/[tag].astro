@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { topicSummaries } from "@utils/topicSummaries";
 import JournalPage from "@layouts/JournalPage.astro";
 import ArticleRow from "@components/Card";
 import getUniqueTags from "@utils/getUniqueTags";
@@ -13,13 +14,19 @@ export async function getStaticPaths() {
 const tag = Astro.params.tag!;
 const posts = getSortedPosts(getPostsByTag(await getCollection("blog"), tag));
 const title = topicLabel(tag);
+const intro = posts.length > 1 ? topicSummaries[tag] : undefined;
 ---
 
 <JournalPage
   noIndex={posts.length < 2}
   title={title}
   active="tags"
-  description={`${posts.length} ${posts.length === 1 ? "article" : "articles"} on ${title} by Stéphane Busso. Browse engineering notes and examples on htdocs.dev.`}
+  intro={intro}
+  description={intro ??
+    title +
+      " articles by Stéphane Busso, including “" +
+      posts[0].data.title +
+      "”."}
   eyebrow={`Topic / ${posts.length} ${posts.length === 1 ? "article" : "articles"}`}
 >
   <a slot="intro" class="text-link" href="/tags/">← All topics</a>

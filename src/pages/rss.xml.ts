@@ -1,4 +1,5 @@
 import { articleAuthor } from "@utils/articleAuthor";
+import { snippets } from "@utils/snippets";
 import rss from "@astrojs/rss";
 import { SITE } from "@config";
 import getSortedPosts from "@utils/getSortedPosts";
@@ -17,7 +18,7 @@ export async function GET() {
     items: sortedPosts.map(({ data }) => ({
       link: `posts/${slugify(data)}/`,
       title: data.title,
-      description: data.description,
+      description: snippets[slugify(data)] ?? data.description,
       pubDate: new Date(data.created),
     })),
   });
