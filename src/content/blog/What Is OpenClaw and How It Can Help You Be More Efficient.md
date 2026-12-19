@@ -12,8 +12,6 @@ created: 2026-03-28T22:41:00
 published: true
 ---
 
-# What Is OpenClaw and How It Can Help You Be More Efficient
-
 ![OpenClaw Conceptual Architecture: A Simplified View](/assets/openclaw-conceptual-architecture.png)
 
 *The simplified view above shows the four layers at a glance. Scroll down to the technical architecture section for the detailed breakdown.*

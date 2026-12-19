@@ -20,7 +20,7 @@ export default defineConfig({
       test: "Table of contents"
     }]],
     shikiConfig: {
-      theme: "one-dark-pro",
+      theme: "github-dark-default",
       wrap: true
     }
   },

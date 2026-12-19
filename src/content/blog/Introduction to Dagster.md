@@ -11,7 +11,7 @@ description: Dagster is a data orchestrator that simplifies and optimizes data p
 ---
 > Data orchestration for a Modern Data Stack
 
-# Introduction to Dagster: A Data Orchestrator for Machine Learning and Analytics
+## A Data Orchestrator for Machine Learning and Analytics
 
 Dagster is a powerful data orchestrator designed to streamline and optimize data processing workflows for machine learning and analytics. It provides a flexible and intuitive framework for defining, executing, and monitoring complex data pipelines. In this article, we will explore Dagster's key concepts and how they work together to simplify data orchestration.
 

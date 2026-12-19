@@ -182,6 +182,7 @@ touch Dockerfile
 
 Add the following content:
 
+```dockerfile
 FROM n8nio/n8n:latest
 
 USER root
@@ -196,6 +197,7 @@ USER node
 WORKDIR /home/node
 
 # Use the default entrypoint and CMD from the base image
+```
 
 2. Create a Docker Compose File
 

@@ -49,14 +49,10 @@ Raw Data
 
 
 <div class="p-4 flex">
-  <div class="w-24 h-24 mr-4 flex-shrink-0">
-    <img src="undefined" alt="Preview Image" class="w-full h-full object-cover rounded">
-  </div>
   <div>
     <div class="text-xl font-semibold mb-2 flex items-center">
       <a href="https://download.geofabrik.de" target="_blank" class="text-blue-600 hover:underline">Geofabrik Download Server</a>
     </div>
-    <p class="text-gray-600">undefined</p>
   </div>
 </div>
 
@@ -70,30 +66,22 @@ Raw Data
     <div class="text-xl font-semibold mb-2 flex items-center">
       <a href="https://overturemaps.org/download/" target="_blank" class="text-blue-600 hover:underline">Download - Overture Maps Foundation</a>
     </div>
-    <p class="text-gray-600">undefined</p>
   </div>
 </div>
 
 
 
 <div class="p-4 flex">
-  <div class="w-24 h-24 mr-4 flex-shrink-0">
-    <img src="undefined" alt="Preview Image" class="w-full h-full object-cover rounded">
-  </div>
   <div>
     <div class="text-xl font-semibold mb-2 flex items-center">
       <a href="https://www.naturalearthdata.com/downloads/" target="_blank" class="text-blue-600 hover:underline">Natural Earth   » Downloads - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales</a>
     </div>
-    <p class="text-gray-600">undefined</p>
   </div>
 </div>
 
 
 
 <div class="p-4 flex">
-  <div class="w-24 h-24 mr-4 flex-shrink-0">
-    <img src="undefined" alt="Preview Image" class="w-full h-full object-cover rounded">
-  </div>
   <div>
     <div class="text-xl font-semibold mb-2 flex items-center">
       <a href="https://earthexplorer.usgs.gov" target="_blank" class="text-blue-600 hover:underline">EarthExplorer</a>
@@ -105,9 +93,6 @@ Raw Data
 
 
 <div class="p-4 flex">
-  <div class="w-24 h-24 mr-4 flex-shrink-0">
-    <img src="undefined" alt="Preview Image" class="w-full h-full object-cover rounded">
-  </div>
   <div>
     <div class="text-xl font-semibold mb-2 flex items-center">
       <a href="https://www.earthdata.nasa.gov/data/catalog" target="_blank" class="text-blue-600 hover:underline">Data Catalog | NASA Earthdata</a>

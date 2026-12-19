@@ -57,8 +57,8 @@ const next = pageNum < totalPages ? "" : "disabled";
                   src={`/prints/${print.art}.svg`}
                   alt=""
                   loading="lazy"
-                  width="560"
-                  height="326"
+                  width={print.art === "signal" ? 960 : 560}
+                  height={print.art === "signal" ? 510 : 326}
                 />
               )}
             </article>
@@ -173,7 +173,7 @@ const next = pageNum < totalPages ? "" : "disabled";
     color: var(--accent);
   }
   .archive-list img {
-    border-radius: 6px;
+    border-radius: 2px;
     width: 100%;
     height: auto;
   }
