@@ -1,7 +1,6 @@
 ---
 import { SITE } from "@config";
 import "@styles/base.css";
-import { ViewTransitions } from "astro:transitions";
 
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 
@@ -93,7 +92,14 @@ const socialImageURL = new URL(
       )
     }
 
-    <ViewTransitions />
+    <!-- Load each document normally so Cloudflare can initialize its scripts. -->
+    <style is:global>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <script defer data-domain="htdocs.dev" src="https://p.kyr.sh/js/script.js"
     ></script>
     <script is:inline src="https://o.inbocks.com/op1.js" defer async></script>

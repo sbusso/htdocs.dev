@@ -425,18 +425,13 @@ const articleJsonLd = JSON.stringify({
       }
     }
   });
-  document.addEventListener("astro:before-swap", () =>
-    tableObserver.disconnect()
-  );
-  document.addEventListener("astro:page-load", () => {
-    document.querySelectorAll(".article-content table").forEach(table => {
-      tableObserver.observe(table);
-    });
 
-    const contents = document.querySelector<HTMLDetailsElement>(
-      ".article-index details"
-    );
-    if (contents)
-      contents.open = window.matchMedia("(min-width: 956px)").matches;
+  document.querySelectorAll(".article-content table").forEach(table => {
+    tableObserver.observe(table);
   });
+
+  const contents = document.querySelector<HTMLDetailsElement>(
+    ".article-index details"
+  );
+  if (contents) contents.open = window.matchMedia("(min-width: 956px)").matches;
 </script>
