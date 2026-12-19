@@ -18,7 +18,7 @@
       <path d="M54 28 129 12" fill="none"/>
       <g transform="matrix(1 -.22 0 1 63 36)">
         <rect width="57" height="53" rx="6" fill="#133d99"/>
-        <rect x="4" y="5" width="49" height="44" rx="7" stroke="none" fill="#3b6ded"/>
+        <rect x="4" y="5" width="49" height="44" rx="7" stroke="none" fill="var(--screen, #3b6ded)"/>
         <path d="M17 16 28 26 17 36M31 36h12" fill="none" stroke="#ffffff" stroke-width="4"/>
         <path d="M22 69H56"/><path d="M0 71H7" stroke="#2354de" stroke-width="6"/>
       </g>
@@ -33,7 +33,7 @@
   <use href="#machine" x="-29" y="-62"/><use href="#machine" x="141" y="-101"/>
   <use href="#machine" x="307" y="-39"/><use href="#machine" x="485" y="-84"/>
   <use href="#machine" x="44" y="57"/><use href="#machine" x="384" y="84"/>
-  <use href="#machine" x="170" y="63" transform="translate(-13 -4) scale(1.25)"/>
+  <use href="#machine" x="170" y="63" style="--screen:#e94c23" transform="translate(-13 -4) scale(1.25)"/>
   <use href="#machine" x="-61" y="217"/><use href="#machine" x="112" y="249"/>
   <use href="#machine" x="339" y="232"/><use href="#machine" x="501" y="195"/>
 </svg>

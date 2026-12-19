@@ -34,16 +34,16 @@
     <path d="M319 315q55-22 60-74M336 326q57-29 61-81"/>
   </g>
   <g transform="translate(6 -27)">
-  <use href="#star" transform="translate(499 116) scale(1.34)" fill="#2558ed" stroke="#143aa4" stroke-width="1"/>
-  <use href="#star" transform="translate(548 79) scale(.43)" fill="#7fa7fe"/>
-  <use href="#star" transform="translate(419 50) scale(.34)" fill="#285aeb"/>
+  <use href="#star" transform="translate(499 116) scale(1.34)" fill="#ff6138" stroke="#ce3d16" stroke-width="1"/>
+  <use href="#star" transform="translate(548 79) scale(.43)" fill="#ffad8b"/>
+  <use href="#star" transform="translate(419 50) scale(.34)" fill="#ff6138"/>
   <use href="#star" transform="translate(318 68) scale(.36)" fill="#96b8ff"/>
   <g fill="#2455e7">
     <path d="M465 67h5v5h-5zM536 139h6v6h-6zM457 128h6v6h-6zM498 171h4v4h-4z"/>
     <circle cx="578" cy="161" r="3.5"/>
   </g>
   </g>
-  <g stroke="#3667f0" stroke-width="2">
+  <g stroke="#ff6138" stroke-width="2">
     <path d="m435 128 49-28" stroke-dasharray="12 5 2 6"/>
     <path d="m441 133 36-21m-43 9 38-22" stroke-dasharray="3 7"/>
   </g>

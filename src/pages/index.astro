@@ -323,14 +323,14 @@ const faqJsonLd = JSON.stringify({
     padding: clamp(3.75rem, 7vw, 6.6rem) 0;
   }
   .kicker {
-    color: var(--accent);
+    color: var(--highlight-text);
     font-size: 0.875rem;
   }
   .kicker::before {
     content: "";
     height: 2px;
     width: 1.75rem;
-    background: var(--accent);
+    background: var(--highlight);
   }
   .kicker time {
     color: var(--text-muted);
@@ -420,7 +420,7 @@ const faqJsonLd = JSON.stringify({
   }
   .triptych article {
     position: relative;
-    border-top: 2px solid var(--accent);
+    border-top: 1px solid var(--border);
     padding: 1.1rem 0 0.4rem;
   }
   .essay-meta {
@@ -431,7 +431,7 @@ const faqJsonLd = JSON.stringify({
     gap: 0.25rem 0.5rem;
   }
   .triptych .label {
-    color: var(--accent);
+    color: var(--highlight-text);
     font-size: 0.835rem;
   }
   .triptych a {
@@ -527,7 +527,6 @@ const faqJsonLd = JSON.stringify({
       font-size: 1.4rem;
     }
     .triptych article {
-      border-top: 1px solid var(--border);
       padding-top: 1.4rem;
     }
     .triptych .summary {
@@ -624,12 +623,12 @@ const faqJsonLd = JSON.stringify({
     letter-spacing: -0.015em;
   }
   ol span {
-    color: var(--accent);
+    color: var(--highlight-text);
   }
   .project {
     padding: 1.65rem;
     background: var(--bg-paper);
-    border-top: 3px solid var(--accent);
+    border-top: 3px solid var(--highlight);
   }
   .project h2 {
     display: flex;
