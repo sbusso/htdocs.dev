@@ -53,8 +53,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ['"Inter Variable"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        serif: ['"Newsreader Variable"', 'Georgia', 'serif'],
-        display: ['"Space Grotesk Variable"', '-apple-system', 'sans-serif'],
+        display: ['"Bricolage Grotesque Variable"', 'sans-serif'],
         mono: ['"JetBrains Mono Variable"', 'monospace'],
       },
     },

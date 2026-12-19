@@ -115,8 +115,8 @@ const articleJsonLd = JSON.stringify({
               class="article-print"
               src={`/prints/${print.art}.svg`}
               alt=""
-              width={print.art === "signal" ? 720 : 560}
-              height={print.art === "signal" ? 510 : 326}
+              width={print.art === "signal" ? 640 : 560}
+              height={print.art === "signal" ? 474 : 326}
               fetchpriority="high"
             />
           )
@@ -166,19 +166,20 @@ const articleJsonLd = JSON.stringify({
     scroll-margin-top: 7rem;
   }
   .article-header {
-    padding: 2.6rem 0;
+    padding: clamp(2rem, 5vw, 4.3rem) 0;
     max-width: 48rem;
     margin: auto;
   }
   .has-print {
     max-width: none;
     display: grid;
-    grid-template-columns: 1.16fr 1fr;
+    grid-template-columns: 1.35fr 1fr;
     align-items: center;
     gap: 5%;
   }
   .article-print {
     width: 100%;
+    border-radius: 8px;
     height: auto;
   }
   .dateline {
@@ -188,7 +189,7 @@ const articleJsonLd = JSON.stringify({
     font:
       550 0.77rem/1.5 "JetBrains Mono Variable",
       monospace;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.04em;
   }
   .dateline a {
@@ -198,10 +199,10 @@ const articleJsonLd = JSON.stringify({
     color: var(--highlight);
   }
   .article-title {
-    font-size: clamp(2.1rem, 3.8vw, 3.4rem);
-    font-weight: 550;
+    font-size: clamp(2rem, 3.45vw, 3.05rem);
+    font-weight: 600;
     letter-spacing: -0.04em;
-    line-height: 1.04;
+    line-height: 1.1;
     margin: 1.4rem 0 1rem;
     text-wrap: pretty;
     overflow-wrap: anywhere;
@@ -221,7 +222,7 @@ const articleJsonLd = JSON.stringify({
     margin: 0;
   }
   .body-layout {
-    border-top: 2px solid var(--text);
+    border-top: 1px solid var(--border);
     padding-top: 2.25rem;
   }
   .body-layout:not(.indexed),
@@ -252,7 +253,7 @@ const articleJsonLd = JSON.stringify({
       600 0.82rem/1.6 "JetBrains Mono Variable",
       monospace;
     letter-spacing: 0.06em;
-    text-transform: uppercase;
+    text-transform: none;
     cursor: pointer;
     color: var(--accent);
   }

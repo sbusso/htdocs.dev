@@ -129,7 +129,7 @@ const next = pageNum < totalPages ? "" : "disabled";
     font:
       500 0.77rem/1.6 "JetBrains Mono Variable",
       monospace;
-    text-transform: uppercase;
+    text-transform: none;
     letter-spacing: 0.04em;
   }
   .archive-head a {
@@ -142,7 +142,7 @@ const next = pageNum < totalPages ? "" : "disabled";
     text-decoration: underline;
   }
   .archive-list {
-    border-top: 2px solid var(--text);
+    border-top: 1px solid var(--border);
   }
   .archive-list article {
     display: grid;
@@ -173,6 +173,7 @@ const next = pageNum < totalPages ? "" : "disabled";
     color: var(--accent);
   }
   .archive-list img {
+    border-radius: 6px;
     width: 100%;
     height: auto;
   }

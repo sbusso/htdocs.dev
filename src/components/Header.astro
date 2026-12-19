@@ -18,7 +18,7 @@ const { activeNav } = Astro.props;
         <Wordmark />
       </a>
       <p class="signature">
-        An engineering journal<br />by <a href="/about/">Stéphane Busso</a>
+        Journal by <a href="/about/">Stéphane Busso</a>
       </p>
 
       <nav id="nav-menu">
@@ -110,7 +110,8 @@ const { activeNav } = Astro.props;
     top: 0;
     z-index: 100;
     background: color-mix(in srgb, var(--bg) 92%, transparent);
-    backdrop-filter: blur(16px) saturate(180%);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px) saturate(180%);
   }
   /* Wider nav container — matches homepage 1200px */
@@ -128,29 +129,13 @@ const { activeNav } = Astro.props;
       flex-direction: row;
     }
   }
-  .nav-container::after {
-    content: "";
-    position: absolute;
-    inset: auto 40px 0;
-    height: 4px;
-    border-top: 2px solid var(--text);
-    border-bottom: 1px solid var(--text);
-  }
-  @media (max-width: 640px) {
-    .nav-container::after {
-      inset-inline: 20px;
-    }
-  }
   .top-nav-wrap {
     @apply relative flex w-full items-start justify-between sm:items-center;
-    padding: 23px 40px;
+    padding: 21px 40px;
   }
   @media (min-width: 641px) and (max-width: 850px) {
     .top-nav-wrap {
       padding-inline: 24px;
-    }
-    .nav-container::after {
-      inset-inline: 24px;
     }
   }
   @media (max-width: 640px) {
@@ -161,7 +146,7 @@ const { activeNav } = Astro.props;
 
   .logo-link {
     display: flex;
-    font-size: clamp(2rem, 3.8vw, 3rem);
+    font-size: 1.75rem;
     text-decoration: none;
   }
   .signature {
@@ -175,7 +160,7 @@ const { activeNav } = Astro.props;
   }
   .signature a {
     color: var(--text);
-    font-weight: 650;
+    font-weight: 550;
   }
   .signature a:hover {
     text-decoration: underline;
@@ -211,8 +196,8 @@ const { activeNav } = Astro.props;
   }
   nav ul li a:not(.icon-link) {
     @apply w-full px-4 py-3 text-center sm:my-0 sm:px-2 sm:py-1;
-    font-family: "Space Grotesk Variable", sans-serif;
-    font-size: 0.94rem;
+    font-family: inherit;
+    font-size: 0.9rem;
     font-weight: 500;
     color: var(--text-secondary);
     transition: color 0.2s;
@@ -230,7 +215,7 @@ const { activeNav } = Astro.props;
   nav a.active {
     color: var(--accent) !important;
     text-decoration: underline;
-    text-decoration-style: wavy;
+    text-decoration-style: solid;
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
   }
