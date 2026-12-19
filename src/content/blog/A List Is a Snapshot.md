@@ -54,7 +54,7 @@ I organised the list by packaging rather than by feature, because that is how th
 
 tmux keeps winning for boring, excellent reasons. Sessions survive disconnects. Panes are cheap. Everything is scriptable over SSH. An agent that runs for forty minutes needs a substrate that does not care whether you are attached, and tmux solved that problem in 2007. The tools that lean into it rather than reimplementing it ship faster and break less.
 
-**Desktop.** [Emdash](https://github.com/generalaction/emdash) is the most complete of these — worktree per task, ticket ingestion from Linear, GitHub, Jira and GitLab, PR creation and CI review in one place, SSH to remote machines, local-first SQLite state. [Aperant](https://github.com/AndyMik90/Aperant) runs up to twelve agent terminals with an automated QA loop. [Crystal](https://github.com/stravu/crystal) keeps it narrow: parallel sessions, isolated worktrees, side-by-side diff review before merge. [Sculptor](https://github.com/imbue-ai/sculptor) puts each session in a container instead.
+**Desktop.** [Orca](https://github.com/stablyai/orca) is the heavyweight: fan one prompt across five agents in five worktrees, compare the results, merge the winner. Ghostty-class terminals with infinite splits, SSH worktrees onto a remote box, GitHub and Linear browsing in-app, line-level annotations on AI diffs that ship straight back to the agent, and an `orca` CLI so agents can drive the workspace themselves. [Emdash](https://github.com/generalaction/emdash) is the tidier take — worktree per task, ticket ingestion from Linear, GitHub, Jira and GitLab, PR creation and CI review in one place, local-first SQLite state. [Aperant](https://github.com/AndyMik90/Aperant) runs up to twelve agent terminals with an automated QA loop. [Crystal](https://github.com/stravu/crystal) keeps it narrow: parallel sessions, isolated worktrees, side-by-side diff review before merge. [Sculptor](https://github.com/imbue-ai/sculptor) puts each session in a container instead.
 
 Desktop wins on review. Reading a fifteen-file diff in a TUI is possible and unpleasant.
 
@@ -88,7 +88,11 @@ Roughly a third of the candidate list failed.
 
 **Six months is a brutal filter in this category.** Applying it honestly cost me entries I wanted to keep, including ByteDance's trae-agent at 12k stars, last pushed six months and two days ago. Rules you bend for your favourites are not rules.
 
-None of this is a complaint about the projects. It is what a category looks like at maximum velocity: forks that overtake origins, teams that get acquired and rename the org, weekend projects that hit 20k stars and then stop. The problem is not the churn. The problem is that the instrument everyone uses to observe it is broken.
+**And I missed the biggest one.** The first cut of the list had no Orca in it. Orca was created on 17 March 2026, is MIT-licensed, ships daily, and sits at 39,525 stars with 2,773 forks — the largest desktop ADE in the category, with `ade` literally among its repository topics. It did not surface in a single one of my searches. It went into the list because someone told me about it.
+
+That is the whole problem in one entry. A five-month-old repository with forty thousand stars was invisible to search, invisible to the "trending" surfaces, and invisible to me while I was specifically and carefully looking for exactly that thing.
+
+None of this is a complaint about the projects. It is what a category looks like at maximum velocity: forks that overtake origins, teams that get acquired and rename the org, weekend projects that hit 20k stars and then stop, five-month-old repos that quietly become the category leader. The problem is not the churn. The problem is that the instrument everyone uses to observe it is broken.
 
 ## The star signal has been broken since May 2025
 
