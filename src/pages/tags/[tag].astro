@@ -16,9 +16,10 @@ const title = topicLabel(tag);
 ---
 
 <JournalPage
+  noIndex={posts.length < 2}
   title={title}
   active="tags"
-  description={`Articles about ${title} by Stéphane Busso.`}
+  description={`${posts.length} ${posts.length === 1 ? "article" : "articles"} on ${title} by Stéphane Busso. Browse engineering notes and examples on htdocs.dev.`}
   eyebrow={`Topic / ${posts.length} ${posts.length === 1 ? "article" : "articles"}`}
 >
   <a slot="intro" class="text-link" href="/tags/">← All topics</a>

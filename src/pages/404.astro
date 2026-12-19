@@ -6,7 +6,7 @@ import Footer from "@components/Footer.astro";
 import LinkButton from "@components/LinkButton.astro";
 ---
 
-<Layout title={`404 Not Found | ${SITE.title}`}>
+<Layout noIndex title={`404 Not Found | ${SITE.title}`}>
   <Header />
 
   <main id="main-content">
@@ -16,7 +16,7 @@ import LinkButton from "@components/LinkButton.astro";
       <p>Page Not Found</p>
       <LinkButton
         href="/"
-        className="my-6 underline decoration-dashed underline-offset-8 text-lg"
+        className="my-6 text-lg underline decoration-dashed underline-offset-8"
       >
         Go back home
       </LinkButton>

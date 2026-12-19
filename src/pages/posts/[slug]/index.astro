@@ -19,9 +19,11 @@ export async function getStaticPaths() {
     props: { post },
   }));
 
-  const pagePaths = getPageNumbers(posts.length).map(pageNum => ({
-    params: { slug: String(pageNum) },
-  }));
+  const pagePaths = getPageNumbers(posts.length)
+    .filter(n => n !== 1)
+    .map(pageNum => ({
+      params: { slug: String(pageNum) },
+    }));
 
   return [...postResult, ...pagePaths];
 }

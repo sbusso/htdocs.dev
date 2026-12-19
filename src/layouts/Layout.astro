@@ -10,9 +10,13 @@ export interface Props {
   description?: string;
   ogImage?: string;
   canonicalURL?: string;
+  article?: boolean;
+  noIndex?: boolean;
 }
 
 const {
+  article = false,
+  noIndex = false,
   title = SITE.title,
   author = SITE.author,
   description = SITE.desc,
@@ -22,7 +26,7 @@ const {
 
 const socialImageURL = new URL(
   ogImage ?? SITE.ogImage ?? "og.png",
-  Astro.url.origin
+  SITE.website
 ).href;
 ---
 
@@ -43,10 +47,22 @@ const socialImageURL = new URL(
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="author" content={author} />
+    <meta
+      name="robots"
+      content={noIndex
+        ? "noindex, follow"
+        : "index, follow, max-image-preview:large"}
+    />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      href="/rss.xml"
+      title={SITE.title}
+    />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
@@ -57,11 +73,11 @@ const socialImageURL = new URL(
     <meta property="og:image:height" content="630" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={socialImageURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageURL} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#faf9f6" />
@@ -73,12 +89,16 @@ const socialImageURL = new URL(
       set:html={JSON.stringify({
         "@context": "https://schema.org",
         "@type": "WebSite",
+        "@id": SITE.website + "#website",
+        inLanguage: "en",
         name: SITE.title,
         url: SITE.website,
         description: SITE.desc,
         author: {
           "@type": "Person",
           name: SITE.author,
+          url: SITE.website + "about/",
+          "@id": SITE.website + "about/#author",
         },
       })}
     />

@@ -1,5 +1,6 @@
 import type { CollectionEntry } from "astro:content";
 import slugify from "@utils/slugify";
+import { SITE } from "@config";
 
 type Post = CollectionEntry<"blog">;
 
@@ -13,6 +14,13 @@ const getSortedPosts = (posts: Post[]) => {
   for (const post of posts) {
     if (post.data.draft) continue;
     const slug = slugify(post.data);
+    // A republished title can have a separate slug but point to a local original.
+    const canonical = post.data.canonicalURL;
+    if (
+      canonical?.startsWith(SITE.website + "posts/") &&
+      canonical !== SITE.website + "posts/" + slug + "/"
+    )
+      continue;
     const previous = bySlug.get(slug);
     if (
       !previous ||

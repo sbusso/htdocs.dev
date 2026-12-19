@@ -25,7 +25,7 @@ const labels: Record<string, string> = {
   n8n: "n8n",
   langchain: "LangChain",
   baas: "Backend as a service",
-  k8s: "Kubernetes",
+  k8s: "Kubernetes (K8s)",
   k3s: "K3s",
   gis: "Geographic information systems",
   cli: "Command line",

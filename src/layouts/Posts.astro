@@ -6,6 +6,7 @@ import Footer from "@components/Footer.astro";
 import ArticleRow from "@components/Card";
 import LinkButton from "@components/LinkButton.astro";
 
+import { searchTitles } from "@utils/snippets";
 import { articleEntry } from "@utils/journal";
 import type { CollectionEntry } from "astro:content";
 
@@ -21,7 +22,12 @@ const prev = pageNum > 1 ? "" : "disabled";
 const next = pageNum < totalPages ? "" : "disabled";
 ---
 
-<Layout title={`Articles | ${SITE.title}`}>
+<Layout
+  title={pageNum === 1
+    ? "Engineering Articles | htdocs.dev"
+    : `Engineering Articles, Page ${pageNum} | ${SITE.title}`}
+  description={`Browse Stéphane Busso’s engineering articles, page ${pageNum} of ${totalPages}. Start with “${searchTitles[articleEntry(posts[0]).slug] ?? posts[0].data.title}”.`}
+>
   <Header activeNav="posts" />
   <main id="main-content">
     <div class="archive-head">

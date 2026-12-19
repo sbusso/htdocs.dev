@@ -14,6 +14,7 @@ import PostNavigation from "@components/PostNavigation.astro";
 import { getCollection } from "astro:content";
 import getSortedPosts from "@utils/getSortedPosts";
 import { SITE } from "@config";
+import { searchTitles, snippets } from "@utils/snippets";
 
 export interface Props {
   post: CollectionEntry<"blog">;
@@ -59,19 +60,29 @@ const nextEssay =
 const ogImageUrl = typeof ogImage === "string" ? ogImage : ogImage?.src;
 const ogUrl = new URL(
   ogImageUrl ?? `/posts/${slugifyStr(title)}.png`,
-  Astro.url.origin
+  SITE.website
 ).href;
 
-const postUrl = new URL(`/posts/${slugify(post.data)}`, SITE.website).href;
+const postUrl = canonicalURL ?? new URL(Astro.url.pathname, SITE.website).href;
+const summary = snippets[slug] ?? description;
+const byline = !author || author === "Stephane Busso" ? SITE.author : author;
+const person = {
+  "@type": "Person",
+  name: byline,
+  ...(byline === SITE.author && {
+    "@id": SITE.website + "about/#author",
+    url: SITE.website + "about/",
+  }),
+};
 const articleJsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Article",
   headline: title,
-  description: description,
-  author: {
-    "@type": "Person",
-    name: typeof author === "string" ? author : SITE.author,
-  },
+  description: summary,
+  inLanguage: "en",
+  mainEntityOfPage: postUrl,
+  isPartOf: { "@id": SITE.website + "#website" },
+  author: person,
   datePublished: created,
   ...(updated && { dateModified: updated }),
   url: postUrl,
@@ -79,23 +90,45 @@ const articleJsonLd = JSON.stringify({
   publisher: {
     "@type": "Person",
     name: SITE.author,
+    "@id": SITE.website + "about/#author",
   },
   keywords: tags,
 });
 ---
 
 <Layout
-  title={title}
-  author={author}
-  description={description}
+  title={searchTitles[slug] ?? title}
+  article
+  author={byline}
+  description={summary}
   ogImage={ogUrl}
   canonicalURL={canonicalURL}
 >
   <Fragment slot="head">
-    <meta property="og:type" content="article" />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Articles",
+            item: SITE.website + "posts/",
+          },
+          { "@type": "ListItem", position: 2, name: title, item: postUrl },
+        ],
+      }).replace(/</g, "\\u003c")}
+    />
     <meta property="article:published_time" content={created} />
     {updated && <meta property="article:modified_time" content={updated} />}
-    <script is:inline type="application/ld+json" set:html={articleJsonLd} />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={articleJsonLd.replace(/</g, "\\u003c")}
+    />
   </Fragment>
   <Header />
   <main id="main-content">
