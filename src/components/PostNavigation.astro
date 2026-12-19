@@ -9,16 +9,13 @@ export interface Props {
 
 const { prevPost, nextPost } = Astro.props;
 ---
+
 <nav class="post-nav">
   <hr class="hr-line" />
   <div class="post-nav-grid">
     <a
-      href={prevPost ? `/posts/${slugify(prevPost.data)}` : "#"}
-      class:list={[
-        "post-nav-link",
-        "text-left",
-        { "is-disabled": !prevPost },
-      ]}
+      href={prevPost ? `/posts/${slugify(prevPost.data)}/` : "#"}
+      class:list={["post-nav-link", "text-left", { "is-disabled": !prevPost }]}
     >
       <span class="post-nav-label">&larr; Previous</span>
       <span class="post-nav-title">
@@ -26,12 +23,8 @@ const { prevPost, nextPost } = Astro.props;
       </span>
     </a>
     <a
-      href={nextPost ? `/posts/${slugify(nextPost.data)}` : "#"}
-      class:list={[
-        "post-nav-link",
-        "text-right",
-        { "is-disabled": !nextPost },
-      ]}
+      href={nextPost ? `/posts/${slugify(nextPost.data)}/` : "#"}
+      class:list={["post-nav-link", "text-right", { "is-disabled": !nextPost }]}
     >
       <span class="post-nav-label">Next &rarr;</span>
       <span class="post-nav-title">
@@ -66,8 +59,10 @@ const { prevPost, nextPost } = Astro.props;
     color: var(--accent);
   }
   .post-nav-link.is-disabled {
-    pointer-events: none;
-    opacity: 0.4;
+    display: none;
+  }
+  .post-nav-link.text-right {
+    grid-column: -2;
   }
   .post-nav-label {
     display: block;

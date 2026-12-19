@@ -76,10 +76,7 @@ export default function SearchBar({ searchList }: Props) {
           </svg>
         </span>
         <input
-          className="block w-full rounded border border-skin-fill 
-        border-opacity-40 bg-skin-fill py-3 pl-10
-        pr-3 placeholder:italic placeholder:text-opacity-75 
-        focus:border-skin-accent focus:outline-none"
+          className="block w-full rounded border border-skin-fill border-opacity-40 bg-skin-fill py-3 pl-10 pr-3 placeholder:italic placeholder:text-opacity-75 focus:border-skin-accent focus:outline-none"
           placeholder="Search for anything..."
           type="text"
           name="search"
@@ -92,7 +89,10 @@ export default function SearchBar({ searchList }: Props) {
       </label>
 
       {inputVal.length > 1 && (
-        <div className="mt-8" style={{ fontSize: "0.88rem", color: "var(--text-muted)" }}>
+        <div
+          className="mt-8"
+          style={{ fontSize: "0.88rem", color: "var(--text-muted)" }}
+        >
           Found {searchResults?.length}
           {searchResults?.length && searchResults?.length === 1
             ? " result"
@@ -101,11 +101,18 @@ export default function SearchBar({ searchList }: Props) {
         </div>
       )}
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "1rem" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "16px",
+          marginTop: "1rem",
+        }}
+      >
         {searchResults &&
           searchResults.map(({ item, refIndex }) => (
             <Card
-              href={`/posts/${slugify(item.data)}`}
+              href={`/posts/${slugify(item.data)}/`}
               frontmatter={item.data}
               key={`${refIndex}-${slugify(item.data)}`}
             />

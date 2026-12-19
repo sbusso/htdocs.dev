@@ -26,7 +26,12 @@ function setPreference() {
 function reflectPreference() {
   document.firstElementChild.setAttribute("data-theme", themeValue);
 
-  document.querySelector("#theme-btn")?.setAttribute("aria-label", themeValue);
+  document
+    .querySelector("#theme-btn")
+    ?.setAttribute(
+      "aria-label",
+      themeValue === "light" ? "Switch to dark mode" : "Switch to light mode"
+    );
 
   // Get a reference to the body element
   const body = document.body;

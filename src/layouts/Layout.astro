@@ -65,20 +65,24 @@ const socialImageURL = new URL(
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={socialImageURL} />
 
-    <meta name="theme-color" content="#D06030" />
+    <meta name="theme-color" content="#f7f9f6" />
 
     <!-- JSON-LD WebSite schema -->
-    <script is:inline type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": SITE.title,
-      "url": SITE.website,
-      "description": SITE.desc,
-      "author": {
-        "@type": "Person",
-        "name": SITE.author
-      }
-    })} />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: SITE.title,
+        url: SITE.website,
+        description: SITE.desc,
+        author: {
+          "@type": "Person",
+          name: SITE.author,
+        },
+      })}
+    />
 
     {
       googleSiteVerification && (
@@ -90,11 +94,22 @@ const socialImageURL = new URL(
     }
 
     <ViewTransitions />
-    <script defer data-domain="htdocs.dev" src="https://p.kyr.sh/js/script.js"></script>
+    <script defer data-domain="htdocs.dev" src="https://p.kyr.sh/js/script.js"
+    ></script>
     <script is:inline src="https://o.inbocks.com/op1.js" defer async></script>
     <script is:inline>
-      window.op = window.op || function(...args) { (window.op.q = window.op.q || []).push(args); };
-      window.op("init", { clientId: "6db4713a-95e8-4869-8094-f65abffe06af", trackScreenViews: true, trackOutgoingLinks: true, trackAttributes: true, apiUrl: "https://o.inbocks.com/api" });
+      window.op =
+        window.op ||
+        function (...args) {
+          (window.op.q = window.op.q || []).push(args);
+        };
+      window.op("init", {
+        clientId: "6db4713a-95e8-4869-8094-f65abffe06af",
+        trackScreenViews: true,
+        trackOutgoingLinks: true,
+        trackAttributes: true,
+        apiUrl: "https://o.inbocks.com/api",
+      });
     </script>
     <script is:inline src="/toggle-theme.js"></script>
     <slot name="head" />

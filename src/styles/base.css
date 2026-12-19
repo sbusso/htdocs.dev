@@ -1,13 +1,12 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* === Font imports === */
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/newsreader";
 @import "@fontsource-variable/newsreader/wght-italic.css";
 @import "@fontsource-variable/space-grotesk";
 @import "@fontsource-variable/jetbrains-mono";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 @layer base {
   /* ============================
@@ -15,16 +14,16 @@
      ============================ */
   :root,
   html[data-theme="light"] {
-    --lava: #D06030;
-    --slate: #1A2228;
-    --teal: #3D8FA0;
-    --parchment: #EFEEE6;
-    --charcoal: #3A4447;
-    --highlight: #F5C842;
+    --lava: #006965;
+    --slate: #102c37;
+    --teal: #28696e;
+    --parchment: #f7f9f6;
+    --charcoal: #384e56;
+    --highlight: #f5c842;
 
     --bg: var(--parchment);
-    --bg-paper: #f7f6f0;
-    --bg-subtle: #e6e4db;
+    --bg-paper: #ffffff;
+    --bg-subtle: #e6efeb;
     --bg-accent-soft: color-mix(in srgb, var(--lava) 8%, var(--parchment));
 
     --border: color-mix(in srgb, var(--teal) 22%, var(--parchment));
@@ -32,23 +31,23 @@
 
     --text: var(--slate);
     --text-secondary: var(--charcoal);
-    --text-muted: #6a7d82;
-    --text-faint: #a3b0ad;
+    --text-muted: #4c646a;
+    --text-faint: #51696f;
 
     --accent: var(--lava);
     --accent-hover: color-mix(in srgb, var(--lava) 85%, black);
     --accent-soft: color-mix(in srgb, var(--lava) 8%, var(--parchment));
 
     --mark: var(--highlight);
-    --mark-line: #F5C842aa;
+    --mark-line: #f5c842aa;
 
     --code-bg: var(--slate);
     --code-text: #d4e8ec;
 
-    --color-fill: 239, 238, 230;
-    --color-text-base: 26, 34, 40;
-    --color-accent: 208, 96, 48;
-    --color-card: 230, 228, 219;
+    --color-fill: 247, 249, 246;
+    --color-text-base: 16, 44, 55;
+    --color-accent: 0, 105, 101;
+    --color-card: 230, 239, 235;
     --color-card-muted: 215, 213, 204;
     --color-border: 210, 220, 216;
   }
@@ -57,16 +56,16 @@
      DARK THEME
      ============================ */
   html[data-theme="dark"] {
-    --lava: #E88A55;
-    --slate: #E8E6E0;
-    --teal: #5BBAC9;
-    --parchment: #141816;
-    --charcoal: #B8BFC2;
-    --highlight: #F5C842;
+    --lava: #7bdcc8;
+    --slate: #e3f1ef;
+    --teal: #5bbac9;
+    --parchment: #101e24;
+    --charcoal: #b8bfc2;
+    --highlight: #f5c842;
 
     --bg: var(--parchment);
-    --bg-paper: #1C2024;
-    --bg-subtle: #242A2E;
+    --bg-paper: #172a32;
+    --bg-subtle: #20343b;
     --bg-accent-soft: color-mix(in srgb, var(--lava) 10%, var(--parchment));
 
     --border: color-mix(in srgb, var(--teal) 18%, var(--parchment));
@@ -74,23 +73,23 @@
 
     --text: var(--slate);
     --text-secondary: var(--charcoal);
-    --text-muted: #7a8a8f;
-    --text-faint: #4a5558;
+    --text-muted: #a6bbc1;
+    --text-faint: #9db4bb;
 
     --accent: var(--lava);
     --accent-hover: color-mix(in srgb, var(--lava) 85%, white);
     --accent-soft: color-mix(in srgb, var(--lava) 12%, var(--parchment));
 
     --mark: var(--highlight);
-    --mark-line: #F5C84266;
+    --mark-line: #f5c84266;
 
     --code-bg: #0f1315;
     --code-text: #d4e8ec;
 
-    --color-fill: 20, 24, 22;
-    --color-text-base: 232, 230, 224;
-    --color-accent: 232, 138, 85;
-    --color-card: 36, 42, 46;
+    --color-fill: 16, 30, 36;
+    --color-text-base: 227, 241, 239;
+    --color-accent: 123, 220, 200;
+    --color-card: 32, 52, 59;
     --color-card-muted: 48, 54, 58;
     --color-border: 50, 62, 58;
   }
@@ -105,7 +104,11 @@
   }
 
   body {
-    font-family: "Inter Variable", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:
+      "Inter Variable",
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.7;
@@ -138,7 +141,10 @@
     margin: 0;
   }
   h3 {
-    font-family: "Space Grotesk Variable", -apple-system, sans-serif;
+    font-family:
+      "Space Grotesk Variable",
+      -apple-system,
+      sans-serif;
     font-weight: 600;
     font-size: 1.1rem;
     letter-spacing: -0.02em;
@@ -147,7 +153,10 @@
     margin: 0;
   }
   h4 {
-    font-family: "Space Grotesk Variable", -apple-system, sans-serif;
+    font-family:
+      "Space Grotesk Variable",
+      -apple-system,
+      sans-serif;
     font-weight: 600;
     font-size: 1rem;
     line-height: 1.4;
@@ -156,27 +165,46 @@
   }
 
   mark {
-    background: linear-gradient(180deg, transparent 50%, var(--mark-line) 50%, var(--mark-line) 88%, transparent 88%);
+    background: linear-gradient(
+      180deg,
+      transparent 50%,
+      var(--mark-line) 50%,
+      var(--mark-line) 88%,
+      transparent 88%
+    );
     color: inherit;
     padding: 0 3px;
   }
 
-  code, .mono { font-family: "JetBrains Mono Variable", monospace; }
-
-  section, footer { @apply mx-auto px-4; }
-
-  a {
-    @apply outline-2 outline-offset-1 outline-skin-fill
-      focus-visible:no-underline focus-visible:outline-dashed;
+  code,
+  .mono {
+    font-family: "JetBrains Mono Variable", monospace;
   }
 
-  svg { @apply inline-block h-6 w-6 fill-skin-base group-hover:fill-skin-accent; }
+  section,
+  footer {
+    @apply mx-auto px-4;
+  }
+
+  a {
+    @apply outline-2 outline-offset-1 outline-skin-fill focus-visible:no-underline focus-visible:outline-dashed;
+  }
+
+  svg {
+    @apply inline-block h-6 w-6 fill-skin-base group-hover:fill-skin-accent;
+  }
   svg.icon-tabler {
     @apply inline-block h-6 w-6 scale-125 fill-transparent stroke-current stroke-2 opacity-90 group-hover:fill-transparent sm:scale-110;
   }
 
-  #sun-svg, html[data-theme="dark"] #moon-svg { display: none; }
-  #moon-svg, html[data-theme="dark"] #sun-svg { display: block; }
+  #sun-svg,
+  html[data-theme="dark"] #moon-svg {
+    display: none;
+  }
+  #moon-svg,
+  html[data-theme="dark"] #sun-svg {
+    display: block;
+  }
 
   /* ============================
      ARTICLE CONTENT
@@ -223,7 +251,10 @@
 
   /* Article h3: famstack 1.1rem */
   .article-content h3 {
-    font-family: "Space Grotesk Variable", -apple-system, sans-serif;
+    font-family:
+      "Space Grotesk Variable",
+      -apple-system,
+      sans-serif;
     font-size: 1.1rem;
     font-weight: 600;
     font-style: italic;
@@ -233,7 +264,10 @@
   }
 
   .article-content h4 {
-    font-family: "Space Grotesk Variable", -apple-system, sans-serif;
+    font-family:
+      "Space Grotesk Variable",
+      -apple-system,
+      sans-serif;
     font-size: 1rem;
     font-weight: 600;
     margin-top: 28px;
@@ -258,8 +292,12 @@
     margin-bottom: 20px;
     padding-left: 24px;
   }
-  .article-content ul { list-style-type: disc; }
-  .article-content ol { list-style-type: decimal; }
+  .article-content ul {
+    list-style-type: disc;
+  }
+  .article-content ol {
+    list-style-type: decimal;
+  }
   .article-content li {
     font-size: 1rem;
     color: var(--text-secondary);
@@ -310,14 +348,15 @@
     color: var(--text-secondary);
   }
 
-  /* Tables: famstack styled */
+  /* Keep wide technical tables scrollable within the article. */
   .article-content table {
+    display: block;
     width: 100%;
     border-collapse: collapse;
     background: var(--bg-paper);
     border: 1px solid var(--border-light);
     border-radius: 10px;
-    overflow: hidden;
+    overflow-x: auto;
     margin: 24px 0;
   }
   .article-content thead {
@@ -338,9 +377,10 @@
   .article-content td {
     padding: 12px 18px;
     border-bottom: 1px solid var(--border-light);
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     color: var(--text-secondary);
-    white-space: nowrap;
+    min-width: 9rem;
+    overflow-wrap: anywhere;
   }
   .article-content td:first-child {
     font-weight: 600;
@@ -388,17 +428,33 @@
   }
 
   /* Scrollbar */
-  ::-webkit-scrollbar { width: 0.6rem; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--bg-subtle); border-radius: 6px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--border); }
+  ::-webkit-scrollbar {
+    width: 0.6rem;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--bg-subtle);
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border);
+  }
 
-  code, blockquote { word-wrap: break-word; }
-  pre > code { white-space: pre; }
+  code,
+  blockquote {
+    word-wrap: break-word;
+  }
+  pre > code {
+    white-space: pre;
+  }
 }
 
 @layer components {
-  .display-none { @apply hidden; }
+  .display-none {
+    @apply hidden;
+  }
   .focus-outline {
     @apply outline-2 outline-offset-1 outline-skin-fill focus-visible:no-underline focus-visible:outline-dashed;
   }
@@ -414,7 +470,6 @@
     margin-bottom: 4px;
   }
 
-
   /* Post card — famstack blog-teaser-card style */
   .post-card {
     display: flex;
@@ -422,18 +477,20 @@
     gap: 8px;
     padding: 28px;
     background: var(--bg-paper);
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
     text-decoration: none;
     color: inherit;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
   }
   .post-card:hover {
     box-shadow: 0 8px 32px color-mix(in srgb, var(--accent) 8%, transparent);
   }
   .card-meta {
     font-family: "JetBrains Mono Variable", monospace;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 500;
     color: var(--text-muted);
     letter-spacing: 0.06em;
@@ -441,7 +498,7 @@
   }
   .card-title {
     font-family: "Newsreader Variable", Georgia, serif;
-    font-size: 1.15rem;
+    font-size: 1.4rem;
     font-weight: 500;
     line-height: 1.3;
     color: var(--text);
@@ -451,7 +508,7 @@
     color: var(--accent);
   }
   .card-desc {
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     color: var(--text-secondary);
     line-height: 1.65;
     margin: 0;
@@ -468,5 +525,11 @@
     border: none;
     border-top: 1px solid var(--border-light);
     margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

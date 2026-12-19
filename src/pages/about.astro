@@ -12,39 +12,44 @@ const socialCount = SOCIALS.filter(social => social.active).length;
 <Layout title={`${title} | ${SITE.title}`}>
   <Header activeNav="about" />
 
-  <section id="about">
-    <h1>About</h1>
-    <p class="about-tagline">AI Enablement &amp; Agentic Systems &middot; Change Management &middot; Technical Leader &middot; Advisor</p>
-    <div class="about-content article-content">
-      <p>
-        Hey there! <strong>Stephane Busso</strong> here, a French software
-        builder and engineering leader with 25+ years of hands-on experience in
-        web development, AI, and cloud infrastructure. Currently based in
-        Thailand, I build teams, systems, and culture &mdash; enabling
-        organisations to become AI-native.
+  <main id="main-content">
+    <section id="about">
+      <h1>About</h1>
+      <p class="about-tagline">
+        AI Enablement &amp; Agentic Systems &middot; Change Management &middot;
+        Technical Leader &middot; Advisor
       </p>
-      <p>
-        Today, I lead digital innovation and change management at a 40+
-        nationality remote media company &mdash; designing the infrastructure,
-        agentic workflows, and adoption strategies that turn non-technical teams
-        into builders. From AI-powered content pipelines to internal platforms
-        and practice groups, my focus is making AI fluency a daily habit across
-        every department.
-      </p>
-      <p>
-        HTDOCS.dev is a space to share about AI, technologies, and engineering.
-      </p>
-    </div>
+      <div class="about-content article-content">
+        <p>
+          Hey there! <strong>Stephane Busso</strong> here, a French software builder
+          and engineering leader with 25+ years of hands-on experience in web development,
+          AI, and cloud infrastructure. Currently based in Thailand, I build teams,
+          systems, and culture &mdash; enabling organisations to become AI-native.
+        </p>
+        <p>
+          Today, I lead digital innovation and change management at a 40+
+          nationality remote media company &mdash; designing the infrastructure,
+          agentic workflows, and adoption strategies that turn non-technical
+          teams into builders. From AI-powered content pipelines to internal
+          platforms and practice groups, my focus is making AI fluency a daily
+          habit across every department.
+        </p>
+        <p>
+          HTDOCS.dev is a space to share about AI, technologies, and
+          engineering.
+        </p>
+      </div>
 
-    {
-      socialCount > 0 && (
-        <div class="social-wrapper">
-          <span class="social-label">Find me on:</span>
-          <Socials />
-        </div>
-      )
-    }
-  </section>
+      {
+        socialCount > 0 && (
+          <div class="social-wrapper">
+            <span class="social-label">Find me on:</span>
+            <Socials />
+          </div>
+        )
+      }
+    </section>
+  </main>
   <Footer />
 </Layout>
 

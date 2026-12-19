@@ -1,0 +1,96 @@
+<svg
+  class="loop"
+  role="img"
+  aria-labelledby="loop-title loop-desc"
+  viewBox="0 0 506 358"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title id="loop-title">A coding agent’s feedback loop</title>
+  <desc id="loop-desc"
+    >The agent edits code, runs tests and uses the results to decide what to
+    change next.</desc
+  >
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1" fill="currentColor" opacity=".22"></circle>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path
+        d="M-1 1l2-2M0 6L6 0M5 7l2-2"
+        stroke="currentColor"
+        stroke-width="1"
+        opacity=".45"></path>
+    </pattern>
+    <g id="layer" stroke-linejoin="round">
+      <path d="M83 106L209 43l126 63v11l-126 63-126-63Z" fill="var(--bg-paper)"
+      ></path>
+      <path d="M83 106l126 63v11L83 117Z" fill="url(#hatch)"></path>
+      <path d="M335 106l-126 63v11l126-63Z" fill="var(--accent)"></path>
+      <path d="M83 106l126-63 126 63-126 63Z" fill="var(--sheet)"></path>
+    </g>
+  </defs>
+  <path fill="url(#grid)" d="M8 16h490v328H8z"></path>
+  <g
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="1.7"
+  >
+    <path
+      d="M83 106v156M335 106v156M209 18v320"
+      stroke-dasharray="3 6"
+      opacity=".55"></path>
+    <path d="M83 274l126 63 126-63-126-63Z" fill="url(#hatch)" stroke="none"
+    ></path>
+    <use href="#layer" y="146"></use>
+    <g transform="matrix(1 .5 -1 .5 209 277)" stroke-width="2.5">
+      <circle r="30" fill="var(--highlight)" stroke="#112d37"></circle>
+      <path d="M-18 1l17 3 8-20" stroke="#112d37" stroke-width="5"></path>
+    </g>
+    <use href="#layer" y="73" style="--sheet:var(--tint)"></use>
+    <g transform="matrix(1 .5 -1 .5 209 202)" stroke-width="3">
+      <rect x="-40" y="-25" width="80" height="50" rx="4" fill="var(--bg-paper)"
+      ></rect>
+      <path d="M-25-10l11 10-11 10M-4 10h22"></path>
+    </g>
+    <use href="#layer"></use>
+    <g transform="matrix(1 .5 -1 .5 209 106)" stroke-width="3">
+      <path d="M-51-20h25M-12-20h45M-36 0h46M-51 20h60M22 20h28"></path>
+      <path d="M23 0h28" stroke="var(--accent)" stroke-width="6"></path>
+      <circle cx="-50" cy="0" r="4" fill="var(--highlight)" stroke="#112d37"
+      ></circle>
+    </g>
+    <path
+      d="M83 252H54q-20 0-20-20V126q0-20 20-20h15m-9-9 9 9-9 9"
+      stroke="var(--accent)"
+      stroke-width="2.5"></path>
+    {
+      [106, 179, 252].map(y => (
+        <g transform={`translate(335 ${y})`}>
+          <path d="M0 0l27-14h14" />
+          <circle r="4" fill="var(--highlight)" stroke="#112d37" />
+        </g>
+      ))
+    }
+  </g>
+  <g
+    fill="currentColor"
+    font-family="JetBrains Mono Variable, monospace"
+    font-size="18"
+    font-weight="550"
+  >
+    <text x="386" y="97">Edit code</text>
+    <text x="386" y="170">Run tests</text>
+    <text x="386" y="243">Review</text>
+  </g>
+</svg>
+<style>
+  .loop {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: none;
+    --tint: color-mix(in srgb, var(--accent) 25%, var(--bg-paper));
+    --sheet: var(--bg-paper);
+  }
+</style>

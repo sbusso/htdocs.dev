@@ -9,7 +9,7 @@ const { name, size = "sm" } = Astro.props;
 
 <li class={`tag-item ${size === "lg" ? "tag-lg" : ""}`}>
   <a
-    href={`/tags/${name.toLowerCase()}`}
+    href={`/tags/${name.toLowerCase()}/`}
     transition:name={name.toLowerCase()}
     class="tag-link"
   >

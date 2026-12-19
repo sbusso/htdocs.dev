@@ -25,12 +25,12 @@ const next = pageNum < totalPages ? "" : "disabled";
   <Header activeNav="posts" />
   <Breadcrumbs />
   <main id="main-content">
-    <h1>Posts</h1>
-    <p class="page-desc">All the articles I've posted.</p>
+    <h1>Articles</h1>
+    <p class="page-desc">Notes, guides and experiments from the archive.</p>
     <div class="cards-grid-2col">
       {
         posts.map(({ data }) => (
-          <Card href={`/posts/${slugify(data)}`} frontmatter={data} />
+          <Card href={`/posts/${slugify(data)}/`} frontmatter={data} />
         ))
       }
     </div>
@@ -40,18 +40,18 @@ const next = pageNum < totalPages ? "" : "disabled";
         <nav class="pagination-wrapper" aria-label="Pagination">
           <LinkButton
             disabled={prev === "disabled"}
-            href={`/posts${pageNum - 1 !== 1 ? "/" + (pageNum - 1) : ""}`}
+            href={`/posts${pageNum - 1 !== 1 ? "/" + (pageNum - 1) : ""}/`}
             className={`mr-4 select-none ${prev}`}
             ariaLabel="Previous"
           >
             <svg xmlns="http://www.w3.org/2000/svg" class={`${prev}-svg`}>
               <path d="M12.707 17.293 8.414 13H18v-2H8.414l4.293-4.293-1.414-1.414L4.586 12l6.707 6.707z" />
             </svg>
-            Prev
+            Previous
           </LinkButton>
           <LinkButton
             disabled={next === "disabled"}
-            href={`/posts/${pageNum + 1}`}
+            href={`/posts/${pageNum + 1}/`}
             className={`ml-4 select-none ${next}`}
             ariaLabel="Next"
           >
@@ -69,12 +69,14 @@ const next = pageNum < totalPages ? "" : "disabled";
 
 <style>
   #main-content {
-    max-width: 1080px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 0 40px 3rem;
   }
   @media (max-width: 640px) {
-    #main-content { padding: 0 20px 2rem; }
+    #main-content {
+      padding: 0 20px 2rem;
+    }
   }
   #main-content h1 {
     font-size: clamp(1.6rem, 3vw, 2.2rem);
@@ -92,7 +94,9 @@ const next = pageNum < totalPages ? "" : "disabled";
     gap: 20px;
   }
   @media (max-width: 640px) {
-    .cards-grid-2col { grid-template-columns: 1fr; }
+    .cards-grid-2col {
+      grid-template-columns: 1fr;
+    }
   }
   .pagination-wrapper {
     @apply mb-8 mt-8 flex justify-center;
