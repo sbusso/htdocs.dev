@@ -3,10 +3,10 @@ import { SITE } from "@config";
 import Layout from "@layouts/Layout.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
-import { prints } from "@utils/edition";
+import ArticleRow from "@components/Card";
 import LinkButton from "@components/LinkButton.astro";
 
-import slugify from "@utils/slugify";
+import { articleEntry } from "@utils/journal";
 import type { CollectionEntry } from "astro:content";
 
 export interface Props {
@@ -17,17 +17,11 @@ export interface Props {
 
 const { pageNum, totalPages, posts } = Astro.props;
 
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
 const prev = pageNum > 1 ? "" : "disabled";
 const next = pageNum < totalPages ? "" : "disabled";
 ---
 
-<Layout title={`Posts | ${SITE.title}`}>
+<Layout title={`Articles | ${SITE.title}`}>
   <Header activeNav="posts" />
   <main id="main-content">
     <div class="archive-head">
@@ -36,37 +30,8 @@ const next = pageNum < totalPages ? "" : "disabled";
       <a href="/tags/">Browse by topic →</a>
     </div>
     <div class="archive-list">
-      {
-        posts.map(({ data }) => {
-          const slug = slugify(data);
-          const print = prints[slug];
-          const date = new Date(data.updated || data.created);
-          return (
-            <article>
-              <time datetime={date.toISOString()}>
-                {dateFormat.format(date)}
-              </time>
-              <div>
-                <h2>
-                  <a href={`/posts/${slug}/`}>{data.title}</a>
-                </h2>
-                <p>{print?.summary ?? data.description}</p>
-              </div>
-              {print && (
-                <img
-                  src={`/prints/${print.art}.svg`}
-                  alt=""
-                  loading="lazy"
-                  width={print.art === "signal" ? 960 : 560}
-                  height={print.art === "signal" ? 510 : 326}
-                />
-              )}
-            </article>
-          );
-        })
-      }
+      {posts.map(post => <ArticleRow entry={articleEntry(post)} />)}
     </div>
-
     {
       totalPages > 1 && (
         <nav class="pagination-wrapper" aria-label="Pagination">
@@ -121,10 +86,9 @@ const next = pageNum < totalPages ? "" : "disabled";
   .archive-head h1 {
     font-size: clamp(2.5rem, 5vw, 4.2rem);
     line-height: 1;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.04em;
   }
-  .archive-head span,
-  time {
+  .archive-head span {
     color: var(--text-muted);
     font:
       500 0.77rem/1.6 "JetBrains Mono Variable",
@@ -141,67 +105,12 @@ const next = pageNum < totalPages ? "" : "disabled";
   .archive-head a:hover {
     text-decoration: underline;
   }
-  .archive-list {
-    border-top: 1px solid var(--border);
-  }
-  .archive-list article {
-    display: grid;
-    grid-template-columns: 8rem minmax(0, 1fr) 18%;
-    gap: 3%;
-    align-items: start;
-    padding: 2rem 0;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-  }
-  time {
-    padding-top: 0.23rem;
-  }
-  .archive-list h2 {
-    font-size: clamp(1.5rem, 2.4vw, 2rem);
-    letter-spacing: -0.025em;
-    line-height: 1.12;
-    text-wrap: pretty;
-    overflow-wrap: anywhere;
-  }
-  .archive-list a:after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-  .archive-list a:hover,
-  .archive-list a:focus-visible {
-    color: var(--accent);
-  }
-  .archive-list img {
-    border-radius: 2px;
-    width: 100%;
-    height: auto;
-  }
-  .archive-list p {
-    font-size: 0.965rem;
-    color: var(--text-secondary);
-    line-height: 1.65;
-    margin-top: 0.6rem;
-    overflow-wrap: anywhere;
-  }
-  @media (max-width: 850px) {
+  @media (max-width: 1000px) {
     #main-content {
       padding-inline: 24px;
     }
-    .archive-list article {
-      grid-template-columns: minmax(0, 1fr) 22%;
-      gap: 0.6rem 4%;
-    }
-    .archive-list time,
-    .archive-list div {
-      grid-column: 1;
-    }
-    .archive-list img {
-      grid-column: 2;
-      grid-row: 1/3;
-    }
   }
-  @media (max-width: 640px) {
+  @media (max-width: 639px) {
     #main-content {
       padding-inline: 20px;
     }
@@ -211,17 +120,6 @@ const next = pageNum < totalPages ? "" : "disabled";
       justify-content: space-between;
     }
     .archive-head span {
-      display: none;
-    }
-    .archive-list article {
-      display: block;
-      padding: 1.5rem 0;
-    }
-    .archive-list time {
-      display: block;
-      margin-bottom: 0.6rem;
-    }
-    .archive-list img {
       display: none;
     }
   }

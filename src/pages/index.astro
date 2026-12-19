@@ -1,4 +1,6 @@
 ---
+import { cover as headline, notes, topicLabel } from "@utils/journal";
+import { series } from "@utils/series";
 import { coverSlug, prints } from "@utils/edition";
 import Footer from "@components/Footer.astro";
 import Header from "@components/Header.astro";
@@ -66,7 +68,7 @@ const postDate = ({ data }: (typeof posts)[number]) =>
             </p>
             <h1>
               <a class="read" href={`/posts/${coverSlug}/`}>
-                When GitHub’s star signal <em>went dark</em>
+                {headline.title} <em>{headline.emphasis}</em>
               </a>
             </h1>
             <p class="standfirst">{prints[coverSlug]?.summary}</p>
@@ -134,9 +136,12 @@ const postDate = ({ data }: (typeof posts)[number]) =>
                   <h3>
                     <a href={`/posts/${slugify(data)}/`}>{data.title}</a>
                   </h3>
+                  {notes[slugify(data)] && (
+                    <p class="summary">{notes[slugify(data)]}</p>
+                  )}
                   {topic && (
                     <a class="tag" href={`/tags/${slugifyStr(topic)}/`}>
-                      #{topic}
+                      {topicLabel(slugifyStr(topic))}
                     </a>
                   )}
                 </div>
@@ -151,20 +156,35 @@ const postDate = ({ data }: (typeof posts)[number]) =>
           <img src="/author.png" alt="" width="60" height="60" loading="lazy" />
           <h2>Stéphane Busso</h2>
           <p>
-            I build software and lead engineering teams. I write about the tools
-            I try, the systems I run and the surprises I find along the way.
+            I build software and lead engineering teams. Here I write about how
+            AI agents use tools, where their code runs and what breaks in
+            production.
           </p>
           <a href="/about/">About me →</a>
         </section>
+        <section class="guides">
+          <div class="heading">
+            <h2>Reading series</h2><a href="/start/">Start here →</a>
+          </div>
+          <ul>
+            {
+              series.map(s => (
+                <li>
+                  <a href={`/start/#${s.id}`}>{s.title}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
         <section class="topics">
           <div class="heading">
-            <h2>Topics</h2><a href="/tags/">All tags →</a>
+            <h2>Topics</h2><a href="/tags/">All topics →</a>
           </div>
           <ul>
             {
               topics.map(([tag]) => (
                 <li>
-                  <a href={`/tags/${tag}/`}>#{tag}</a>
+                  <a href={`/tags/${tag}/`}>{topicLabel(tag)}</a>
                 </li>
               ))
             }
@@ -197,9 +217,8 @@ const postDate = ({ data }: (typeof posts)[number]) =>
             Run a team of agents with Claude and isolate their work in a
             sandbox.
           </p>
-          <a href="https://sbusso.github.io/claudeclaw/"
-            >Explore the project ↗</a
-          >
+          <a href="https://sbusso.github.io/claudeclaw/">Open ClaudeClaw ↗</a>
+          <a class="project-link" href="/projects/">All projects →</a>
         </section>
       </aside>
     </div>
@@ -248,7 +267,7 @@ const postDate = ({ data }: (typeof posts)[number]) =>
   }
   h3 {
     font-size: clamp(1.4rem, 2vw, 1.67rem);
-    letter-spacing: -0.034em;
+    letter-spacing: -0.026em;
     line-height: 1.09;
     text-wrap: pretty;
   }
@@ -277,7 +296,7 @@ const postDate = ({ data }: (typeof posts)[number]) =>
   time,
   .tag {
     font:
-      500 0.755rem/1.5 "JetBrains Mono Variable",
+      500 0.8125rem/1.5 "JetBrains Mono Variable",
       monospace;
     color: var(--text-muted);
   }
@@ -291,7 +310,7 @@ const postDate = ({ data }: (typeof posts)[number]) =>
     color: var(--highlight-text);
     letter-spacing: 0.065em;
     text-transform: uppercase;
-    font-size: 0.72rem;
+    font-size: 0.79rem;
   }
   .meta span + time::before {
     content: "/";
@@ -313,7 +332,7 @@ const postDate = ({ data }: (typeof posts)[number]) =>
   .cover h1 {
     font-size: clamp(2.85rem, 4.7vw, 4.15rem);
     font-weight: 560;
-    letter-spacing: -0.055em;
+    letter-spacing: -0.045em;
     line-height: 1.015;
     text-wrap: balance;
   }
@@ -356,7 +375,7 @@ const postDate = ({ data }: (typeof posts)[number]) =>
     column-gap: 0.6rem;
   }
   .selection time {
-    font-size: 0.72rem;
+    font-size: 0.79rem;
   }
   .selection h3 {
     margin: 0.5rem 0 0.3rem;
@@ -471,12 +490,7 @@ const postDate = ({ data }: (typeof posts)[number]) =>
       gap: 0.7rem;
       padding-block: 1.05rem;
     }
-    .selection .summary {
-      display: none;
-    }
-    .selection time {
-      display: none;
-    }
+
     .reading {
       grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
     }
@@ -485,6 +499,59 @@ const postDate = ({ data }: (typeof posts)[number]) =>
     }
     .feed h3 {
       margin-top: 0.4rem;
+    }
+  }
+  .feed .summary {
+    margin-top: 0.55rem;
+    max-width: 55ch;
+  }
+  .tag,
+  .topics a,
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+  }
+  .project-link {
+    display: block;
+    margin-top: 0.4rem;
+  }
+  @media (min-width: 761px) and (max-width: 1000px) {
+    .edition {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+    .cover h1 {
+      font-size: clamp(2.4rem, 4.6vw, 2.95rem);
+    }
+    .selection article {
+      grid-template-columns: minmax(0, 1fr) 24%;
+      padding-block: 0.85rem;
+    }
+    .selection .summary {
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+    .selection .meta {
+      font-size: 0.78rem;
+      gap: 0.45rem;
+    }
+    .selection .meta span + time::before {
+      margin-right: 0.45rem;
+    }
+    .selection .meta span,
+    .selection time {
+      font-size: 0.75rem;
+    }
+    .selection h3 {
+      font-size: 1.3rem;
+    }
+    .cover-art {
+      aspect-ratio: 1.28;
+      object-fit: cover;
+      object-position: 30% center;
+    }
+    .standfirst {
+      font-size: 1.08rem;
     }
   }
   @media (max-width: 760px) {
@@ -531,13 +598,17 @@ const postDate = ({ data }: (typeof posts)[number]) =>
       display: inline;
     }
     .selection .meta span {
-      font-size: 0.675rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.03em;
     }
     .selection .meta time {
-      font-size: 0.675rem;
+      font-size: 0.755rem;
+    }
+    .selection .meta {
+      gap: 0.15rem 0.5rem;
     }
     .selection .meta span + time::before {
-      margin-right: 0.45rem;
+      margin-right: 0.5rem;
     }
     .selection img {
       max-width: 10rem;
@@ -561,7 +632,10 @@ const postDate = ({ data }: (typeof posts)[number]) =>
     }
   }
   @media (max-width: 365px) {
-    .selection time {
+    .selection .meta {
+      gap: 0.1rem 0.5rem;
+    }
+    .selection .meta span + time::before {
       display: none;
     }
     .selection article {

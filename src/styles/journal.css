@@ -1,0 +1,89 @@
+.journal-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px 4rem;
+}
+.journal-page section {
+  margin: 0;
+  padding: 0;
+}
+.journal-intro {
+  margin: 2.6rem 0 1.8rem;
+}
+.journal-page h1 {
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.journal-page .intro {
+  font-size: clamp(1.065rem, 1.58vw, 1.27rem);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 61ch;
+  margin-top: 1rem;
+}
+.journal-page .eyebrow {
+  font:
+    500 0.825rem/1.6 "JetBrains Mono Variable",
+    monospace;
+  letter-spacing: 0.04em;
+  color: var(--highlight-text);
+  margin-bottom: 0.8rem;
+}
+.journal-page .text-link {
+  color: var(--accent);
+  font-weight: 550;
+  display: inline-block;
+  padding: 0.45rem 0;
+  text-underline-offset: 0.21em;
+}
+.journal-page .text-link:hover {
+  text-decoration: underline;
+}
+.journal-page .chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  gap: 7%;
+  border-top: 1px solid var(--text);
+  padding-block: 2.4rem;
+  scroll-margin-top: 6rem;
+}
+.journal-page .chapter h2 {
+  font-size: clamp(1.85rem, 3vw, 2.4rem);
+  letter-spacing: -0.034em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.journal-page .chapter p:not(.eyebrow) {
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 62ch;
+}
+.journal-page .chapter p + p,
+.journal-page .chapter h2 + p {
+  margin-top: 0.95rem;
+}
+@media (max-width: 1000px) {
+  .journal-page {
+    padding-inline: 24px;
+  }
+}
+@media (max-width: 740px) {
+  .journal-intro {
+    margin: 1.8rem 0 1.4rem;
+  }
+  .journal-page .chapter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+    padding-block: 1.6rem;
+  }
+}
+@media (max-width: 639px) {
+  .journal-page {
+    padding-inline: 20px;
+  }
+}

@@ -2,63 +2,52 @@
 import Socials from "@components/Socials.astro";
 ---
 
-<div class="author-container">
-    <hr class="hr-line" />
-    <div class="author-content">
-        <div class="author-image">
-            <img src="/author.png" alt="Stephane Busso" />
-        </div>
-        <div class="author-info">
-            <div class="author-name">Stephane Busso</div>
-            <p class="author-bio">
-                Engineering leader with 25+ years in web development, AI, and cloud infrastructure. Leading digital innovation and AI enablement at a remote media company &mdash; turning non-technical teams into builders.
-            </p>
-            <div class="social-links-wrapper">
-                <Socials />
-            </div>
-        </div>
-    </div>
-</div>
-
+<aside class="byline" aria-label="About the author">
+  <img src="/author.png" width="72" height="72" alt="" loading="lazy" />
+  <div>
+    <a href="/about/" class="name">Stéphane Busso</a>
+    <p>
+      I build software and lead engineering teams. This journal follows the
+      decisions behind my <a href="/projects/">open-source projects</a> and my work
+      with teams at <a href="https://kyrolabs.com/">Kyrolabs</a>.
+    </p>
+    <Socials />
+  </div>
+</aside>
 <style>
-.author-container {
-    margin-top: 3rem;
-    margin-bottom: 2rem;
-}
-.author-content {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.5rem;
-    padding-top: 2rem;
-}
-.author-image img {
-    width: 5rem;
-    height: 5rem;
+  .byline {
+    margin: 2.5rem 0 1.75rem;
+    border-top: 1px solid var(--text);
+    padding-top: 1.6rem;
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 1.2rem;
+  }
+  img {
     border-radius: 50%;
-    border: 2px solid var(--border);
-}
-.author-info {
-    flex: 1;
-}
-.author-name {
-    font-family: "Space Grotesk Variable", sans-serif;
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--text);
-}
-.author-bio {
-    margin-top: 0.5rem;
-    font-size: 0.88rem;
+  }
+  .name {
+    font: 600 1.6rem/1.2 var(--display);
+    letter-spacing: -0.025em;
+  }
+  p {
+    font-size: 0.98rem;
+    line-height: 1.6;
     color: var(--text-secondary);
-    line-height: 1.65;
-}
-.social-links-wrapper {
-    margin-top: 0.75rem;
-}
-
-@media (max-width: 640px) {
-    .author-content {
-        flex-direction: column;
+    margin: 0.4rem 0 0.72rem;
+  }
+  p a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .name:hover {
+    color: var(--accent);
+  }
+  @media (max-width: 550px) {
+    .byline {
+      grid-template-columns: 3rem 1fr;
+      gap: 0.8rem;
     }
-}
+  }
 </style>

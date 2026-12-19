@@ -1,0 +1,105 @@
+---
+import JournalPage from "@layouts/JournalPage.astro";
+import { coverSlug } from "@utils/edition";
+const projects = [
+  {
+    name: "GH Watch",
+    area: "Open source",
+    art: "signal",
+    width: 960,
+    height: 510,
+    question: "Which repositories are gaining attention?",
+    body: "I built GH Watch to track how quickly GitHub projects gain stars. When the public event stream began dropping stars, I switched to taking snapshots of repository counts. I could measure the change again, but I lost the ability to see who had starred each project.",
+    url: "https://ghwatch.htdocs.dev/",
+    link: "Open GH Watch",
+    article: "/posts/" + coverSlug + "/#what-you-can-still-measure",
+    read: "How I measure star velocity",
+  },
+  {
+    name: "ClaudeClaw",
+    area: "Agent infrastructure",
+    art: "harness",
+    width: 560,
+    height: 326,
+    question:
+      "How do I keep one conversation out of another agent’s workspace?",
+    body: "I started with a fork of NanoClaw and rebuilt it as a Claude Code plugin. Messaging adapters bring requests in. A separate runner handles each agent’s work, so I can change where code executes without rewriting the channel integrations.",
+    url: "https://sbusso.github.io/claudeclaw/",
+    link: "Explore ClaudeClaw",
+    article:
+      "/posts/claudeclaw-a-composable-agent-orchestrator-for-claude-code/",
+    read: "Inside the plugin",
+  },
+  {
+    name: "Awesome ADE",
+    area: "Developer tools",
+    art: "machine",
+    width: 560,
+    height: 326,
+    question: "Which coding tools can I actually run?",
+    body: "I checked around a hundred open-source agentic development environments against the GitHub API. For each one I looked at the licence, last push and archive status. The comparison also covers how tools package agents and isolate their work.",
+    url: "https://github.com/kyrolabs/awesome-ade",
+    link: "Browse the list",
+    article: "/posts/" + coverSlug + "/#what-curation-surfaced",
+    read: "What I found while curating it",
+  },
+];
+---
+
+<JournalPage
+  title="Projects"
+  active="projects"
+  eyebrow="From the workbench"
+  description="GH Watch, ClaudeClaw and Awesome ADE, with engineering notes by Stéphane Busso."
+  intro="These are tools I built or adapted to answer questions I kept running into. Each project comes with the engineering decisions behind it."
+>
+  {
+    projects.map(p => (
+      <section class="chapter">
+        <img
+          src={`/prints/${p.art}.svg`}
+          width={p.width}
+          height={p.height}
+          alt=""
+        />
+        <div>
+          <>
+            <p class="eyebrow">{p.area}</p>
+            <h2>{p.name}</h2>
+            <p>
+              <strong>{p.question}</strong>
+            </p>
+            <p>{p.body}</p>
+          </>
+          <div class="links">
+            <>
+              <a class="text-link" href={p.url}>
+                {p.link} ↗
+              </a>
+              <a class="text-link" href={p.article}>
+                {p.read} →
+              </a>
+            </>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</JournalPage>
+<style>
+  img {
+    width: 100%;
+    height: auto;
+  }
+  strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .links {
+    display: flex;
+    gap: 0 1.35rem;
+    flex-wrap: wrap;
+    margin-top: 0.85rem;
+    font-size: 0.965rem;
+  }
+</style>

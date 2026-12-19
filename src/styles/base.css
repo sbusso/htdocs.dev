@@ -15,15 +15,15 @@
   :root,
   html[data-theme="light"] {
     color-scheme: light;
-    --color-fill: 255, 255, 255;
+    --color-fill: 250, 249, 246;
     --color-text-base: 20, 20, 23;
     --color-accent: 33, 79, 230;
     --color-card: 244, 244, 243;
     --color-card-muted: 235, 235, 233;
     --color-border: 221, 221, 220;
 
-    --bg-paper: #faf9f6;
-    --text-secondary: #46464d;
+    --bg-paper: #fff;
+    --text-secondary: #47474a;
     --text-muted: #595960;
     --text-faint: #64646b;
     --accent-hover: #143bad;
@@ -335,8 +335,10 @@
   /* Blockquote */
   .article-content blockquote {
     border-left: 3px solid var(--highlight);
-    padding-left: 20px;
-    margin: 24px 0;
+    padding: 0.25rem 0 0.25rem clamp(1rem, 3vw, 1.65rem);
+    margin: 2rem 0;
+    font-size: 1.12em;
+    line-height: 1.55;
     font-style: italic;
     color: var(--text-secondary);
   }

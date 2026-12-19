@@ -4,7 +4,7 @@ import { SITE } from "@config";
 import LinkButton from "./LinkButton.astro";
 
 export interface Props {
-  activeNav?: "posts" | "cookbooks" | "tags" | "about" | "search";
+  activeNav?: "posts" | "projects" | "start" | "tags" | "about" | "search";
 }
 
 const { activeNav } = Astro.props;
@@ -19,7 +19,8 @@ const home = Astro.url.pathname === "/";
         <Wordmark />
       </a>
       <p class="signature">
-        An engineering journal by <a href="/about/">Stéphane Busso</a>
+        <span>AI agents &amp; infrastructure</span>
+        <span>by <a href="/about/">Stéphane Busso</a></span>
       </p>
 
       <nav id="nav-menu">
@@ -50,8 +51,19 @@ const home = Astro.url.pathname === "/";
         </button>
         <ul id="menu-items" class="display-none sm:flex">
           <li>
+            <a href="/start/" class={activeNav === "start" ? "active" : ""}
+              >Start here</a
+            >
+          </li>
+          <li>
             <a href="/posts/" class={activeNav === "posts" ? "active" : ""}
               >Articles</a
+            >
+          </li>
+          <li>
+            <a
+              href="/projects/"
+              class={activeNav === "projects" ? "active" : ""}>Projects</a
             >
           </li>
           <li>
@@ -59,7 +71,7 @@ const home = Astro.url.pathname === "/";
               >About</a
             >
           </li>
-          <li><a href="https://ghwatch.htdocs.dev/">GH Watch ↗</a></li>
+
           <li>
             <LinkButton
               href="/search/"
@@ -156,7 +168,7 @@ const home = Astro.url.pathname === "/";
     padding-block: 1.5rem;
   }
   .signature {
-    max-width: 13rem;
+    max-width: 14rem;
     flex: none;
     padding-left: 1.35rem;
     margin-left: 1.45rem;
@@ -164,6 +176,9 @@ const home = Astro.url.pathname === "/";
     font-size: 0.86rem;
     line-height: 1.45;
     color: var(--text-secondary);
+  }
+  .signature span {
+    display: block;
   }
   .signature a {
     color: var(--text);
@@ -173,7 +188,10 @@ const home = Astro.url.pathname === "/";
   .signature a:hover {
     color: var(--accent);
   }
-  @media (max-width: 1000px) {
+  @media (max-width: 1060px) {
+    .signature span {
+      display: inline;
+    }
     .top-nav-wrap {
       --gutter: 24px;
     }
@@ -198,6 +216,9 @@ const home = Astro.url.pathname === "/";
     }
   }
   @media (max-width: 639px) {
+    .signature span {
+      white-space: nowrap;
+    }
     .top-nav-wrap {
       --gutter: 20px;
       padding-block: 10px;
@@ -233,15 +254,15 @@ const home = Astro.url.pathname === "/";
     @apply flex w-full flex-col items-center sm:ml-2 sm:flex-row sm:justify-end sm:space-x-4 sm:py-0;
   }
   nav ul {
-    @apply grid w-44 grid-cols-2 grid-rows-4 gap-x-2 gap-y-2 sm:ml-0 sm:mt-0 sm:w-auto sm:gap-x-5 sm:gap-y-0;
+    @apply grid w-44 grid-cols-2 grid-rows-4 gap-x-2 gap-y-2 sm:ml-0 sm:mt-0 sm:w-auto sm:gap-x-3 sm:gap-y-0;
     align-items: center;
   }
-  @media (min-width: 640px) and (max-width: 760px) {
+  @media (min-width: 640px) and (max-width: 820px) {
     nav ul {
-      column-gap: 0.6rem;
+      column-gap: 0.35rem;
     }
     .masthead .logo-link {
-      font-size: 2.1rem;
+      font-size: 1.9rem;
     }
   }
   nav ul li {

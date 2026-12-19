@@ -1,28 +1,39 @@
 ---
 import { getCollection } from "astro:content";
 import getSortedPosts from "@utils/getSortedPosts";
-import { SITE } from "@config";
-import Layout from "@layouts/Layout.astro";
-import Main from "@layouts/Main.astro";
-import Header from "@components/Header.astro";
-import Footer from "@components/Footer.astro";
+import JournalPage from "@layouts/JournalPage.astro";
 import SearchBar from "@components/Search";
+import { articleEntry, topicLabel } from "@utils/journal";
+import { prints } from "@utils/edition";
+import { slugifyStr } from "@utils/slugify";
 
-// Retrieve all articles
 const posts = getSortedPosts(await getCollection("blog"));
-
-// List of items to search in
-const searchList = posts.map(({ data }) => ({
-  title: data.title,
-  description: data.description,
-  data,
-}));
+const searchList = await Promise.all(
+  posts.map(async post => {
+    const entry = articleEntry(post);
+    const { headings } = await post.render();
+    return {
+      ...entry,
+      description: post.data.description || "",
+      tags: [
+        prints[entry.slug]?.section || "",
+        ...post.data.tags.flatMap((t: string) => [
+          t,
+          topicLabel(slugifyStr(t)),
+        ]),
+      ],
+      headings: headings
+        .filter(h => h.depth >= 2 && h.depth <= 3)
+        .map(({ text, slug }) => ({ text, slug })),
+    };
+  })
+);
 ---
 
-<Layout title={`Search | ${SITE.title}`}>
-  <Header activeNav="search" />
-  <Main pageTitle="Search" pageDesc="Search any article ...">
-    <SearchBar client:load searchList={searchList} />
-  </Main>
-  <Footer />
-</Layout>
+<JournalPage
+  title="Search"
+  active="search"
+  description="Find an essay by headline, topic or section."
+>
+  <SearchBar client:load searchList={searchList} />
+</JournalPage>

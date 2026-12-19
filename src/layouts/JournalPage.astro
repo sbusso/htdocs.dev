@@ -1,0 +1,29 @@
+---
+import Layout from "./Layout.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import { SITE } from "@config";
+import "@styles/journal.css";
+interface Props {
+  title: string;
+  description: string;
+  active?: "about" | "tags" | "search" | "projects" | "start";
+  eyebrow?: string;
+  intro?: string;
+}
+const { title, description, active, eyebrow, intro } = Astro.props;
+---
+
+<Layout title={`${title} | ${SITE.title}`} description={description}>
+  <Header activeNav={active} />
+  <main class="journal-page" id="main-content">
+    <header class="journal-intro">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {intro && <p class="intro">{intro}</p>}
+      <slot name="intro" />
+    </header>
+    <slot />
+  </main>
+  <Footer />
+</Layout>

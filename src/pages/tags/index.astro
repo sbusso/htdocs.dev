@@ -1,27 +1,102 @@
 ---
 import { getCollection } from "astro:content";
-import Header from "@components/Header.astro";
-import Footer from "@components/Footer.astro";
-import Layout from "@layouts/Layout.astro";
-import Main from "@layouts/Main.astro";
-import Tag from "@components/Tag.astro";
+import JournalPage from "@layouts/JournalPage.astro";
 import getUniqueTags from "@utils/getUniqueTags";
-import { SITE } from "@config";
-
+import getPostsByTag from "@utils/getPostsByTag";
+import getSortedPosts from "@utils/getSortedPosts";
+import { topicLabel } from "@utils/journal";
 const posts = await getCollection("blog");
-
-let tags = getUniqueTags(posts);
+const topics = getUniqueTags(posts)
+  .map(tag => ({
+    tag,
+    name: topicLabel(tag),
+    count: getSortedPosts(getPostsByTag(posts, tag)).length,
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name, "en"));
+const common = topics
+  .filter(t => t.count > 1)
+  .sort((a, b) => b.count - a.count)
+  .slice(0, 8);
 ---
 
-<Layout
-  title={`Tags | ${SITE.title}`}
-  description={`All the tags used in posts. | ${SITE.title}`}
+<JournalPage
+  title="Topics"
+  active="tags"
+  description="Browse the engineering journal by subject."
 >
-  <Header activeNav="tags" />
-  <Main pageTitle="Tags" pageDesc="All the tags used in posts.">
-    <ul>
-      {tags.map(tag => <Tag name={tag} size="lg" />)}
+  <section>
+    <h2>Most written about</h2>
+    <ul class="common">
+      {
+        common.map(t => (
+          <li>
+            <a href={`/tags/${t.tag}/`}>
+              {t.name} <span>{t.count}</span>
+            </a>
+          </li>
+        ))
+      }
     </ul>
-  </Main>
-  <Footer />
-</Layout>
+  </section>
+  <section>
+    <h2>All topics</h2>
+    <ul>
+      {
+        topics.map(t => (
+          <li>
+            <a href={`/tags/${t.tag}/`}>
+              {t.name} <span>{t.count}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</JournalPage>
+<style>
+  h2 {
+    font-size: 1.8rem;
+    letter-spacing: -0.03em;
+    padding-block: 1rem;
+    border-top: 1px solid var(--text);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0 2.4rem;
+    margin-bottom: 2.75rem;
+  }
+  a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    min-height: 44px;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+  }
+  a:hover,
+  .common a {
+    color: var(--accent);
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  span {
+    font:
+      500 0.85rem/1.5 "JetBrains Mono Variable",
+      monospace;
+    color: var(--text-muted);
+  }
+  @media (max-width: 640px) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 1rem;
+    }
+    a {
+      font-size: 0.92rem;
+      gap: 0.5rem;
+    }
+  }
+</style>

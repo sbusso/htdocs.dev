@@ -1,37 +1,38 @@
-import { slugifyStr } from "@utils/slugify";
-import type { CollectionEntry } from "astro:content";
-import { LOCALE } from "@config";
+import type { Entry } from "@utils/journal";
+import "@styles/article-list.css";
 
-export interface Props {
-  href?: string;
-  frontmatter: CollectionEntry<"blog">["data"];
-  secHeading?: boolean;
-}
-
-export default function Card({ href, frontmatter, secHeading = true }: Props) {
-  const { title, created, updated, description } = frontmatter;
-
-  const formattedDate = new Date(updated || created).toLocaleDateString(LOCALE[0] || "en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-
-  const headerProps = {
-    style: { viewTransitionName: slugifyStr(title) },
-    className: "card-title",
-  };
-
+export default function ArticleRow({
+  entry,
+  section,
+}: {
+  entry: Entry;
+  section?: { text: string; slug: string };
+}) {
+  const path = `/posts/${entry.slug}/`;
   return (
-    <a href={href} className="post-card">
-      <div className="card-meta">{formattedDate}</div>
-      {secHeading ? (
-        <h2 {...headerProps}>{title}</h2>
-      ) : (
-        <h3 {...headerProps}>{title}</h3>
+    <article className="journal-row">
+      <time dateTime={entry.date}>{entry.when}</time>
+      <div>
+        <h2>
+          <a href={path}>{entry.title}</a>
+        </h2>
+        {entry.label && <p className="cover-label">{entry.label}</p>}
+        {entry.summary && <p>{entry.summary}</p>}
+        {section && (
+          <a className="section-result" href={path + "#" + section.slug}>
+            Jump to “{section.text}” ↓
+          </a>
+        )}
+      </div>
+      {entry.art && (
+        <img
+          src={`/prints/${entry.art}.svg`}
+          alt=""
+          loading="lazy"
+          width={entry.art === "signal" ? 960 : 560}
+          height={entry.art === "signal" ? 510 : 326}
+        />
       )}
-      {description && <p className="card-desc">{description}</p>}
-      <span className="card-read">Read &rarr;</span>
-    </a>
+    </article>
   );
 }

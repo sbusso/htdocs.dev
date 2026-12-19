@@ -1,4 +1,5 @@
 ---
+import { series } from "@utils/series";
 import { prints } from "@utils/edition";
 import Layout from "@layouts/Layout.astro";
 import Header from "@components/Header.astro";
@@ -45,7 +46,15 @@ const {
 
 const { Content, headings } = await post.render();
 const sections = headings.filter(({ depth }) => depth === 2);
-const print = prints[slugify(post.data)];
+const slug = slugify(post.data);
+const print = prints[slug];
+const readingSeries = series.find(s => s.articles.some(([id]) => id === slug));
+const nextInSeries =
+  readingSeries?.articles[
+    readingSeries.articles.findIndex(([id]) => id === slug) + 1
+  ];
+const nextEssay =
+  nextInSeries && sortedPosts.find(p => slugify(p.data) === nextInSeries[0]);
 
 const ogImageUrl = typeof ogImage === "string" ? ogImage : ogImage?.src;
 const ogUrl = new URL(
@@ -111,14 +120,17 @@ const articleJsonLd = JSON.stringify({
         </div>
         {
           print && (
-            <img
-              class="article-print"
-              src={`/prints/${print.art}.svg`}
-              alt=""
-              width={print.art === "signal" ? 960 : 560}
-              height={print.art === "signal" ? 510 : 326}
-              fetchpriority="high"
-            />
+            <figure class="print-figure">
+              <img
+                class="article-print"
+                src={`/prints/${print.art}.svg`}
+                alt=""
+                width={print.art === "signal" ? 960 : 560}
+                height={print.art === "signal" ? 510 : 326}
+                fetchpriority="high"
+              />
+              <figcaption>{print.caption}</figcaption>
+            </figure>
           )
         }
       </header>
@@ -145,6 +157,20 @@ const articleJsonLd = JSON.stringify({
       </div>
     </article>
     <div class="endmatter">
+      {
+        readingSeries && (
+          <nav aria-label="Reading series" class="series-link">
+            <a href={`/start/#${readingSeries.id}`}>
+              Series · {readingSeries.title}
+            </a>
+            {nextEssay && (
+              <a href={`/posts/${slugify(nextEssay.data)}/`}>
+                Next in series · {nextEssay.data.title} →
+              </a>
+            )}
+          </nav>
+        )
+      }
       <Author />
       <PostNavigation prevPost={prevPost} nextPost={nextPost} />
       <div class="flex justify-end">
@@ -177,6 +203,12 @@ const articleJsonLd = JSON.stringify({
     align-items: center;
     gap: 5%;
   }
+  .print-figure figcaption {
+    margin-top: 0.65rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
   .article-print {
     width: 100%;
     border-radius: 2px;
@@ -187,7 +219,7 @@ const articleJsonLd = JSON.stringify({
     gap: 0.85rem;
     align-items: center;
     font:
-      550 0.77rem/1.5 "JetBrains Mono Variable",
+      550 0.8125rem/1.5 "JetBrains Mono Variable",
       monospace;
     text-transform: none;
     letter-spacing: 0.04em;
@@ -201,7 +233,7 @@ const articleJsonLd = JSON.stringify({
   .article-title {
     font-size: clamp(2rem, 3.45vw, 3.05rem);
     font-weight: 600;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.026em;
     line-height: 1.1;
     margin: 1.4rem 0 1rem;
     text-wrap: pretty;
@@ -331,18 +363,54 @@ const articleJsonLd = JSON.stringify({
     }
     .article-header {
       display: block;
-      padding: 1.75rem 0;
+      padding: 1.2rem 0;
     }
-    .article-print {
-      margin-top: 1.6rem;
+    .print-figure {
+      display: none;
+    }
+    .article-title {
+      margin: 0.8rem 0 0.65rem;
+      font-size: clamp(1.75rem, 7.6vw, 2.2rem);
+    }
+    .article-desc {
+      margin-bottom: 0.75rem;
+      line-height: 1.52;
+    }
+    .article-index {
+      margin-bottom: 1.1rem;
+    }
+    .article-index summary {
+      padding-block: 0.35rem;
     }
     .body-layout {
-      padding-top: 1.5rem;
+      padding-top: 0.75rem;
     }
     .dateline {
-      font-size: 0.72rem;
+      font-size: 0.805rem;
       gap: 0.6rem;
     }
+  }
+  .series-link {
+    display: grid;
+    gap: 0.45rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.1rem;
+    margin-top: 2rem;
+  }
+  .series-link a {
+    display: block;
+    color: var(--accent);
+    font-weight: 550;
+    padding: 0.3rem 0;
+  }
+  .series-link a:hover {
+    text-decoration: underline;
+  }
+  .series-link a:first-child {
+    color: var(--highlight-text);
+    font:
+      500 0.84rem/1.6 "JetBrains Mono Variable",
+      monospace;
   }
 </style>
 

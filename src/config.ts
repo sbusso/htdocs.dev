@@ -2,8 +2,8 @@ import type { Site, SocialObjects } from "./types";
 
 export const SITE: Site = {
   website: "https://htdocs.dev/",
-  author: "Stephane Busso",
-  desc: "Notes on AI, technologies and software engineering by Stephane Busso.",
+  author: "Stéphane Busso",
+  desc: "Stéphane Busso’s engineering journal on AI agents, infrastructure and running software in production.",
   title: "htdocs.dev",
   ogImage: "og.png",
   lightAndDarkMode: true,

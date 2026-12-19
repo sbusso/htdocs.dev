@@ -1,31 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 326" fill="#183777">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 326" fill="#12173b">
   <title>A cutaway of the connections inside a chip</title>
   <defs>
     <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-      <circle cx="2" cy="2" r="1" fill="#183777"/>
+      <circle cx="2" cy="2" r="1" fill="#12173b"/>
     </pattern>
     <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
-      <path d="M1 0v5" stroke="#517fdf" stroke-width="2"/>
+      <path d="M1 0v5" stroke="#182a77" stroke-width="2"/>
     </pattern>
+  <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#101833"/><stop offset=".64" stop-color="#2149bb"/><stop offset="1" stop-color="#a7c8ff"/>
+    </linearGradient><pattern id="stars" width="193" height="175" patternUnits="userSpaceOnUse" fill="#ffeecb">
+      <path d="M16 27h3v3h-3zM97 86h2v2h-2zM129 62h2v2h-2zM46 96h2v2h-2zM91 46h2v2h-2zM124 138h3v3h-3zM34 157h2v2h-2zM175 126h2v2h-2zM149 5h2v2h-2z"/>
+      <circle cx="56" cy="45" r="1.6"/><circle cx="173" cy="70" r="1.3"/>
+    </pattern><filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  <path id="glint" fill="#fff" d="M0-12 2-2 12 0 2 2 0 12-2 2-12 0-2-2Z"/>
+  <linearGradient id="ice" x1="0" x2="0.7" y1="0" y2="1">
+    <stop stop-color="#f8faff"/><stop offset="1" stop-color="#7399fd"/>
+  </linearGradient>
   </defs>
-  <path fill="#e9f1ff" d="M0 0H560V326H0Z"/>
-  <path fill="url(#dots)" opacity=".14" d="M0 0H560V326H0Z"/>
+  <path fill="url(#ice)" d="M0 0H560V326H0Z"/>
+  <path fill="url(#dots)" opacity=".29" d="M0 0H560V326H0Z"/>
   <defs>
-    <g id="pins" fill="none" stroke-width="6" stroke="#183777">
+    <g id="pins" fill="none" stroke-width="6" stroke="#12173b">
       <path d="M-56-70v-48l-65-65v-79M-28-70v-77l-61-61M0-70v-93M28-70v-97l72-72M56-70v-66l59-59h114"/>
-      <g fill="#97befc"><circle cy="-163" r="9"/><circle cx="-89" cy="-208" r="9"/></g>
+      <g fill="#ff6138"><circle cy="-163" r="9"/><circle cx="-89" cy="-208" r="9"/></g>
     </g>
     <g id="board">
       <use href="#pins"/><use href="#pins" transform="rotate(90)"/><use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
     </g>
   </defs>
+  <g transform="translate(280 164)">
+    <circle r="144" fill="#ff6138"/><circle r="144" fill="url(#dots)" opacity=".58"/>
+    <g fill="none" stroke="#12173b" stroke-width="1.5">
+      <circle r="154" stroke-dasharray="4 7"/><circle r="188"/><circle r="194"/>
+    </g>
+  </g>
   <g transform="translate(280 164) rotate(-18)">
+    <use href="#board" opacity=".8" transform="translate(3 3)" style="filter:brightness(6)"/>
     <use href="#board"/>
     <rect x="-93" y="-76" width="172" height="172" rx="8"/>
-    <rect x="-86" y="-86" width="172" height="172" rx="8" fill="#86b2ff" stroke="#183777" stroke-width="6"/>
-    <rect x="-68" y="-68" width="136" height="136" fill="url(#hatch)" stroke="#183777" stroke-width="3"/>
-    <circle r="54" fill="#d9e8ff" stroke="#183777" stroke-width="5"/>
-    <path d="M-53 0Q0-72 53 0 0 72-53 0" fill="#ffffff" stroke="#183777" stroke-width="4"/>
-    <circle r="30" fill="#ff6138"/><circle r="16"/><circle cx="9" cy="-10" r="7" fill="#ffffff"/>
+    <rect x="-86" y="-86" width="172" height="172" rx="8" fill="url(#sky)" stroke="#12173b" stroke-width="6"/>
+    <rect x="-68" y="-68" width="136" height="136" fill="url(#hatch)" stroke="#12173b" stroke-width="3"/>
+    <circle r="54" fill="#fff" stroke="#12173b" stroke-width="5"/>
+    <path d="M-53 0Q0-72 53 0 0 72-53 0" fill="#ffffff" stroke="#12173b" stroke-width="4"/>
+    <circle r="30" fill="#ff6138"/><circle r="30" fill="url(#dots)" opacity=".4"/><circle r="16"/><circle cx="9" cy="-10" r="7" fill="#ffffff"/>
   </g>
+  <path d="M0 0H560V326H0Z" filter="url(#grain)" opacity=".13" style="mix-blend-mode:screen"/>
 </svg>
