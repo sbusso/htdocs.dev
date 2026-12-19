@@ -11,7 +11,8 @@ const blogCollection = defineCollection({
   type: "content",
   schema: ({ image }) =>
     z.object({
-      author: z.string().default(SITE.author),
+      author: z.union([z.string(), z.array(z.string())]).default(SITE.author),
+      source: z.string().url().optional(),
 
       title: z.string(),
       postSlug: z.string().optional(),

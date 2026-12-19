@@ -1,5 +1,7 @@
 // Search and social summaries. The full article introductions stay in the journal.
 export const snippets: Record<string, string> = {
+  "training-guide-developing-high-performance-agent-skills":
+    "Which parts of an AI agent skill should run in code? Use structured extraction, batching and stop conditions to keep recurring tasks predictable.",
   "7-essential-ways-to-monitor-your-ip-and-domain-reputation-for-email-marketing-success":
     "Check IP and domain reputation before an email deliverability problem spreads. Compare seven ways to spot trouble and investigate the cause.",
   "a-list-is-a-snapshot-curating-awesome-ade-while-githubs-star-signal-went-dark":

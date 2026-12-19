@@ -1,3 +1,4 @@
+import { articleAuthor } from "@utils/articleAuthor";
 import rss from "@astrojs/rss";
 import { SITE } from "@config";
 import getSortedPosts from "@utils/getSortedPosts";
@@ -6,7 +7,9 @@ import { getCollection } from "astro:content";
 
 export async function GET() {
   const posts = await getCollection("blog");
-  const sortedPosts = getSortedPosts(posts);
+  const sortedPosts = getSortedPosts(posts).filter(
+    ({ data }) => !data.source || articleAuthor(data.author) === SITE.author
+  );
   return rss({
     title: SITE.title,
     description: SITE.desc,

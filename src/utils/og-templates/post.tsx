@@ -1,3 +1,4 @@
+import { articleAuthor } from "../articleAuthor";
 import { SITE } from "@config";
 import type { CollectionEntry } from "astro:content";
 
@@ -81,7 +82,7 @@ export default (post: CollectionEntry<"blog">) => {
                 "
               </span>
               <span style={{ overflow: "hidden", fontWeight: "bold" }}>
-                {post.data.author}
+                {articleAuthor(post.data.author)}
               </span>
             </span>
 
