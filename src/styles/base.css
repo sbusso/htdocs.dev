@@ -195,7 +195,21 @@
     font-weight: 600;
   }
 
-  /* Article h2: famstack 1.5rem + // prefix */
+  .article-page .article-content {
+    font-size: 1.0625rem;
+    line-height: 1.78;
+  }
+  .article-page .article-content p {
+    color: var(--text);
+    font-size: inherit;
+  }
+  .article-page .article-content h2 {
+    font-size: clamp(1.7rem, 3vw, 2.15rem);
+    letter-spacing: -0.03em;
+  }
+  .article-page .article-content h2::before {
+    content: none;
+  }
   .article-content h2 {
     font-family: "Newsreader Variable", Georgia, serif;
     font-size: 1.5rem;
@@ -203,7 +217,7 @@
     font-style: normal;
     margin-top: 48px;
     margin-bottom: 16px;
-    scroll-margin-top: 80px;
+    scroll-margin-top: 7rem;
     position: relative;
   }
   .article-content h2::before {
@@ -228,7 +242,7 @@
     font-style: italic;
     margin-top: 36px;
     margin-bottom: 12px;
-    scroll-margin-top: 80px;
+    scroll-margin-top: 7rem;
   }
 
   .article-content h4 {

@@ -1,4 +1,5 @@
 ---
+import { prints } from "@utils/edition";
 import Layout from "@layouts/Layout.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
@@ -42,7 +43,9 @@ const {
   tags,
 } = post.data;
 
-const { Content } = await post.render();
+const { Content, headings } = await post.render();
+const sections = headings.filter(({ depth }) => depth === 2);
+const print = prints[slugify(post.data)];
 
 const ogImageUrl = typeof ogImage === "string" ? ogImage : ogImage?.src;
 const ogUrl = new URL(
@@ -86,121 +89,259 @@ const articleJsonLd = JSON.stringify({
     <script is:inline type="application/ld+json" set:html={articleJsonLd} />
   </Fragment>
   <Header />
-  <div class="mx-auto flex w-full max-w-3xl justify-start px-4">
-    <button class="back-btn focus-outline" onclick="history.back()">
-      <svg xmlns="http://www.w3.org/2000/svg"
-        ><path
-          d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z"
-        ></path></svg
-      >
-      <span>Go back</span>
-    </button>
-  </div>
   <main id="main-content">
     <article class="article-page">
-      <header class="article-header">
-        <Datetime datetime={updated || created} size="lg" className="" />
-        <h1 transition:name={slugifyStr(title)} class="article-title">
-          {title}
-        </h1>
-        {description && <p class="article-desc">{description}</p>}
-        <ul class="tag-list">
-          {tags.map((tag: string) => <Tag name={slugifyStr(tag)} />)}
-        </ul>
+      <header class:list={["article-header", { "has-print": print }]}>
+        <div>
+          <div class="dateline">
+            <a href="/posts/">← Articles</a><span aria-hidden="true">/</span>
+            <Datetime datetime={updated || created} size="lg" className="" />
+          </div>
+          <h1 transition:name={slugifyStr(title)} class="article-title">
+            {title}
+          </h1>
+          {
+            description && (
+              <p class="article-desc">{print?.summary ?? description}</p>
+            )
+          }
+          <ul class="tag-list">
+            {tags.map((tag: string) => <Tag name={slugifyStr(tag)} />)}
+          </ul>
+        </div>
+        {
+          print && (
+            <img
+              class="article-print"
+              src={`/prints/${print.art}.svg`}
+              alt=""
+              width={print.art === "signal" ? 720 : 560}
+              height={print.art === "signal" ? 510 : 326}
+              fetchpriority="high"
+            />
+          )
+        }
       </header>
-
-      <div class="article-content" role="article">
-        <Content />
+      <div class:list={["body-layout", { indexed: sections.length >= 3 }]}>
+        {
+          sections.length >= 3 && (
+            <nav class="article-index" aria-label="In this article">
+              <details open>
+                <summary>In this article</summary>
+                <ol>
+                  {sections.map(({ text, slug }) => (
+                    <li>
+                      <a href={`#${slug}`}>{text}</a>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            </nav>
+          )
+        }
+        <div class="article-content">
+          <Content />
+        </div>
       </div>
     </article>
-
-    <Author />
-    <PostNavigation prevPost={prevPost} nextPost={nextPost} />
-
-    <div class="flex justify-end">
-      <button id="back-to-top" class="back-to-top focus-outline">
-        <svg xmlns="http://www.w3.org/2000/svg" class="rotate-90"
-          ><path
-            d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z"
-          ></path></svg
+    <div class="endmatter">
+      <Author />
+      <PostNavigation prevPost={prevPost} nextPost={nextPost} />
+      <div class="flex justify-end">
+        <a href="#main-content" class="back-to-top focus-outline"
+          >Back to top ↑</a
         >
-        <span>Back to Top</span>
-      </button>
+      </div>
     </div>
   </main>
   <Footer />
 </Layout>
 
 <style>
-  main {
-    @apply mx-auto w-full max-w-3xl px-4 pb-12;
+  #main-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px 3rem;
+    scroll-margin-top: 7rem;
   }
-  .back-btn {
-    display: flex;
+  .article-header {
+    padding: 2.6rem 0;
+    max-width: 48rem;
+    margin: auto;
+  }
+  .has-print {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 1.16fr 1fr;
     align-items: center;
-    gap: 2px;
-    margin-top: 1.5rem;
-    margin-bottom: 0.5rem;
-    font-family: "Space Grotesk Variable", sans-serif;
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--text-muted);
-    cursor: pointer;
-    background: none;
-    border: none;
-    transition: color 0.2s;
+    gap: 5%;
   }
-  .back-btn:hover {
+  .article-print {
+    width: 100%;
+    height: auto;
+  }
+  .dateline {
+    display: flex;
+    gap: 0.85rem;
+    align-items: center;
+    font:
+      550 0.77rem/1.5 "JetBrains Mono Variable",
+      monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .dateline a {
     color: var(--accent);
   }
-
-  /* Famstack article header:
-     title: clamp(1.8rem, 4vw, 2.6rem) — big and prominent
-     desc: 1.05rem
-     spacing: 48px header margin-bottom */
-  .article-header {
-    margin-bottom: 48px;
+  .dateline span {
+    color: var(--highlight);
   }
   .article-title {
-    font-family: "Newsreader Variable", Georgia, serif;
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--accent);
-    margin-top: 12px;
-    margin-bottom: 16px;
+    font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+    font-weight: 550;
+    letter-spacing: -0.04em;
+    line-height: 1.04;
+    margin: 1.4rem 0 1rem;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
   }
   .article-desc {
-    font-size: 1.05rem;
+    font-size: 1.075rem;
+    line-height: 1.65;
     color: var(--text-secondary);
-    line-height: 1.75;
-    margin-bottom: 16px;
+    margin: 0 0 1.15rem;
   }
   .tag-list {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
     list-style: none;
-    margin: 0;
     padding: 0;
+    margin: 0;
   }
-
-  .back-to-top {
-    display: flex;
-    align-items: center;
-    font-family: "Space Grotesk Variable", sans-serif;
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--text-muted);
+  .body-layout {
+    border-top: 2px solid var(--text);
+    padding-top: 2.25rem;
+  }
+  .body-layout:not(.indexed),
+  .endmatter {
+    max-width: 48rem;
+    margin: auto;
+  }
+  .indexed {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+    gap: 7%;
+    align-items: start;
+  }
+  .article-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .article-index {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 7.5rem;
+    max-height: calc(100svh - 9rem);
+    overflow: auto;
+  }
+  .article-index summary {
+    font:
+      600 0.82rem/1.6 "JetBrains Mono Variable",
+      monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     cursor: pointer;
-    background: none;
-    border: none;
-    white-space: nowrap;
-    transition: color 0.2s;
-  }
-  .back-to-top:hover {
     color: var(--accent);
+  }
+  .article-index ol {
+    margin: 1rem 0 0;
+    padding-left: 1.75rem;
+    list-style: decimal-leading-zero;
+  }
+  .article-index li {
+    margin-bottom: 0.8rem;
+    font-size: 0.885rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    padding-left: 0.45rem;
+    overflow-wrap: anywhere;
+  }
+  .article-index li::marker {
+    font:
+      500 0.72rem "JetBrains Mono Variable",
+      monospace;
+    color: var(--text-muted);
+  }
+  .article-index a:hover,
+  .dateline a:hover,
+  .back-to-top:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    color: var(--accent);
+  }
+  .indexed .article-content {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .article-page:has(.indexed) + .endmatter {
+    margin-left: 0;
+    width: calc(93% - 17rem);
+  }
+  .back-to-top {
+    font-size: 0.875rem;
+  }
+  @media (max-width: 955px) {
+    .indexed {
+      display: block;
+    }
+    .article-header,
+    .body-layout {
+      max-width: 48rem;
+      margin: auto;
+    }
+    .article-page:has(.indexed) + .endmatter {
+      width: 100%;
+      margin: auto;
+    }
+    .article-index {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      margin-bottom: 1.65rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .article-index li {
+      margin-bottom: 0.6rem;
+    }
+    .article-desc {
+      font-size: 1rem;
+    }
+    #main-content {
+      padding-inline: 24px;
+    }
+  }
+  @media (max-width: 720px) {
+    #main-content {
+      padding-inline: 20px;
+    }
+    .article-header {
+      display: block;
+      padding: 1.75rem 0;
+    }
+    .article-print {
+      margin-top: 1.6rem;
+    }
+    .body-layout {
+      padding-top: 1.5rem;
+    }
+    .dateline {
+      font-size: 0.72rem;
+      gap: 0.6rem;
+    }
   }
 </style>
 
@@ -223,9 +364,10 @@ const articleJsonLd = JSON.stringify({
       tableObserver.observe(table);
     });
 
-    document.querySelector("#back-to-top")?.addEventListener("click", () => {
-      document.body.scrollTop = 0;
-      document.documentElement.scrollTop = 0;
-    });
+    const contents = document.querySelector<HTMLDetailsElement>(
+      ".article-index details"
+    );
+    if (contents)
+      contents.open = window.matchMedia("(min-width: 956px)").matches;
   });
 </script>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 326" fill="#12173b">
+  <title>A window opens onto a network of planets</title>
+  <defs>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="2" cy="2" r="1" fill="#12173b"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <path d="M1 0v5" stroke="#151839" stroke-width="2"/>
+    </pattern>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="#91abff" d="M0 0H560V326H0Z"/>
+  <path fill="url(#dots)" opacity=".36" d="M0 0H560V326H0Z"/>
+  <g fill="none" stroke="#12173b" stroke-width="2">
+    <path d="M-20 305 174 169H394L590 305M40 326l174-157M156 326l89-157M267 326V169M378 326l-89-157M500 326 331 169M0 268h560M0 304h560" />
+  </g>
+  <g stroke="#12173b" stroke-width="3">
+    <rect x="87" y="70" width="324" height="205" fill="#ff6738"/>
+    <rect x="105" y="55" width="324" height="205" fill="#3847da"/>
+    <rect x="123" y="40" width="324" height="205" fill="#ffefce"/>
+    <circle cx="140" cy="54" r="4" fill="#ff6738"/><circle cx="155" cy="54" r="4"/><circle cx="170" cy="54" r="4"/>
+    <path d="M123 67H447V245H123Z"/>
+  </g>
+  <path fill="#fff1cd" d="M173 113h3v3h-3zM214 155h4v4h-4zM421 84h4v4h-4zM156 210h4v4h-4zM270 89h2v2h-2zM317 216h2v2h-2zM363 171h3v3h-3zM381 87l3 13 13 3-13 3-3 13-3-13-13-3 13-3zM213 73l2 11 11 2-11 2-2 11-2-11-11-2 11-2z"/>
+  <g transform="translate(288 151) rotate(-21)">
+    <circle r="65" fill="#ff6631"/>
+    <path d="M-51-40C-80 68 60 49 61-22A65 65 0 1 1-51-40" fill="url(#hatch)"/>
+    <path d="M-62-17C-318 3 6 81 140 23 200-4 129-11 62-17 280 31-270 34-62-17" fill="#ffedc5"/>
+    <path d="M-89-15C-340 17 37 96 165 17" stroke="#fb6b35" stroke-width="2" fill="none"/>
+  </g>
+  <path d="M368 169 474 210 430 226 468 273 438 294 404 245 375 280Z" fill="#fff2cd" stroke="#111536" stroke-width="6"/>
+  <path d="M0 0H560V326H0Z" filter="url(#grain)" opacity=".21" style="mix-blend-mode:screen"/>
+</svg>

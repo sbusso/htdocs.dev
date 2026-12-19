@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 326" fill="#12173b">
+  <title>A cutaway of the connections inside a chip</title>
+  <defs>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="2" cy="2" r="1" fill="#12173b"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <path d="M1 0v5" stroke="#151839" stroke-width="2"/>
+    </pattern>
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <path fill="#ffcd64" d="M0 0H560V326H0Z"/>
+  <path fill="url(#dots)" opacity=".34" d="M0 0H560V326H0Z"/>
+  <defs>
+    <g id="pins" fill="none" stroke-width="6" stroke="#12173b">
+      <path d="M-56-70v-48l-65-65v-79M-28-70v-77l-61-61M0-70v-93M28-70v-97l72-72M56-70v-66l59-59h114"/>
+      <g fill="#ff6237"><circle cy="-163" r="9"/><circle cx="-89" cy="-208" r="9"/></g>
+    </g>
+    <g id="board">
+      <use href="#pins"/><use href="#pins" transform="rotate(90)"/><use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+    </g>
+  </defs>
+  <g transform="translate(280 164) rotate(-18)">
+    <use href="#board"/>
+    <rect x="-93" y="-76" width="172" height="172" rx="8"/>
+    <rect x="-86" y="-86" width="172" height="172" rx="8" fill="#ff6738" stroke="#12173b" stroke-width="6"/>
+    <rect x="-68" y="-68" width="136" height="136" fill="url(#hatch)" stroke="#12173b" stroke-width="3"/>
+    <circle r="54" fill="#ffebc6" stroke="#12173b" stroke-width="5"/>
+    <path d="M-53 0Q0-72 53 0 0 72-53 0" fill="#fff8d8" stroke="#12173b" stroke-width="4"/>
+    <circle r="30" fill="#263bd6"/><circle r="16"/><circle cx="9" cy="-10" r="7" fill="#fff8d8"/>
+  </g>
+  <path d="M0 0H560V326H0Z" filter="url(#grain)" opacity=".21" style="mix-blend-mode:screen"/>
+</svg>
