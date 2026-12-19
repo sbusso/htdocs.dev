@@ -9,89 +9,57 @@
 @tailwind utilities;
 
 @layer base {
-  /* ============================
-     LIGHT THEME (Parchment)
-     ============================ */
   :root,
   html[data-theme="light"] {
-    --lava: #006965;
-    --slate: #102c37;
-    --teal: #28696e;
-    --parchment: #f7f9f6;
-    --charcoal: #384e56;
-    --highlight: #f5c842;
+    color-scheme: light;
+    --color-fill: 251, 249, 242;
+    --color-text-base: 25, 26, 34;
+    --color-accent: 40, 61, 216;
+    --color-card: 240, 238, 230;
+    --color-card-muted: 231, 228, 218;
+    --color-border: 206, 204, 194;
 
-    --bg: var(--parchment);
-    --bg-paper: #ffffff;
-    --bg-subtle: #e6efeb;
-    --bg-accent-soft: color-mix(in srgb, var(--lava) 8%, var(--parchment));
-
-    --border: color-mix(in srgb, var(--teal) 22%, var(--parchment));
-    --border-light: color-mix(in srgb, var(--teal) 14%, var(--parchment));
-
-    --text: var(--slate);
-    --text-secondary: var(--charcoal);
-    --text-muted: #4c646a;
-    --text-faint: #51696f;
-
-    --accent: var(--lava);
-    --accent-hover: color-mix(in srgb, var(--lava) 85%, black);
-    --accent-soft: color-mix(in srgb, var(--lava) 8%, var(--parchment));
-
-    --mark: var(--highlight);
-    --mark-line: #f5c842aa;
-
-    --code-bg: var(--slate);
-    --code-text: #d4e8ec;
-
-    --color-fill: 247, 249, 246;
-    --color-text-base: 16, 44, 55;
-    --color-accent: 0, 105, 101;
-    --color-card: 230, 239, 235;
-    --color-card-muted: 215, 213, 204;
-    --color-border: 210, 220, 216;
+    --bg-paper: #fffefa;
+    --text-secondary: #43424b;
+    --text-muted: #595861;
+    --text-faint: #63616a;
+    --accent-hover: #1929a6;
+    --highlight: #ff6138;
+    --mark-line: #ffc0a3;
+    --code-bg: #1a1b29;
   }
 
-  /* ============================
-     DARK THEME
-     ============================ */
   html[data-theme="dark"] {
-    --lava: #7bdcc8;
-    --slate: #e3f1ef;
-    --teal: #5bbac9;
-    --parchment: #101e24;
-    --charcoal: #b8bfc2;
-    --highlight: #f5c842;
+    color-scheme: dark;
+    --color-fill: 19, 20, 29;
+    --color-text-base: 246, 244, 236;
+    --color-accent: 157, 171, 255;
+    --color-card: 37, 39, 55;
+    --color-card-muted: 47, 49, 66;
+    --color-border: 67, 68, 87;
 
-    --bg: var(--parchment);
-    --bg-paper: #172a32;
-    --bg-subtle: #20343b;
-    --bg-accent-soft: color-mix(in srgb, var(--lava) 10%, var(--parchment));
+    --bg-paper: #1c1e2b;
+    --text-secondary: #d0cfd9;
+    --text-muted: #b7b6c6;
+    --text-faint: #a4a4b9;
+    --accent-hover: #c9d1ff;
+    --highlight: #ff825b;
+    --mark-line: #853b29;
+    --code-bg: #0e0f17;
+  }
 
-    --border: color-mix(in srgb, var(--teal) 18%, var(--parchment));
-    --border-light: color-mix(in srgb, var(--teal) 10%, var(--parchment));
-
-    --text: var(--slate);
-    --text-secondary: var(--charcoal);
-    --text-muted: #a6bbc1;
-    --text-faint: #9db4bb;
-
-    --accent: var(--lava);
-    --accent-hover: color-mix(in srgb, var(--lava) 85%, white);
-    --accent-soft: color-mix(in srgb, var(--lava) 12%, var(--parchment));
-
+  :root,
+  html[data-theme] {
+    --bg: rgb(var(--color-fill));
+    --bg-subtle: rgb(var(--color-card));
+    --text: rgb(var(--color-text-base));
+    --accent: rgb(var(--color-accent));
+    --accent-soft: color-mix(in srgb, var(--accent) 8%, var(--bg));
+    --bg-accent-soft: var(--accent-soft);
+    --border: rgb(var(--color-border));
+    --border-light: color-mix(in srgb, var(--border) 65%, var(--bg));
     --mark: var(--highlight);
-    --mark-line: #f5c84266;
-
-    --code-bg: #0f1315;
-    --code-text: #d4e8ec;
-
-    --color-fill: 16, 30, 36;
-    --color-text-base: 227, 241, 239;
-    --color-accent: 123, 220, 200;
-    --color-card: 32, 52, 59;
-    --color-card-muted: 48, 54, 58;
-    --color-border: 50, 62, 58;
+    --code-text: #e2e5ff;
   }
 
   /* ============================
@@ -274,15 +242,15 @@
     margin-bottom: 8px;
   }
 
-  /* Links: teal with underline */
+  /* Article links */
   .article-content a {
-    color: var(--teal);
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-style: dashed;
   }
   .article-content a:hover {
-    color: var(--accent);
+    color: var(--accent-hover);
     text-decoration-style: solid;
   }
 
@@ -341,7 +309,7 @@
 
   /* Blockquote */
   .article-content blockquote {
-    border-left: 3px solid var(--teal);
+    border-left: 3px solid var(--highlight);
     padding-left: 20px;
     margin: 24px 0;
     font-style: italic;
@@ -464,7 +432,7 @@
     font-family: "JetBrains Mono Variable", monospace;
     font-size: 0.78rem;
     font-weight: 600;
-    color: var(--teal);
+    color: var(--accent);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-bottom: 4px;

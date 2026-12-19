@@ -42,12 +42,12 @@
       opacity=".55"></path>
     <path d="M83 274l126 63 126-63-126-63Z" fill="url(#hatch)" stroke="none"
     ></path>
-    <use href="#layer" y="146"></use>
+    <use href="#layer" y="146" style="--sheet:var(--base-sheet)"></use>
     <g transform="matrix(1 .5 -1 .5 209 277)" stroke-width="2.5">
-      <circle r="30" fill="var(--highlight)" stroke="#112d37"></circle>
-      <path d="M-18 1l17 3 8-20" stroke="#112d37" stroke-width="5"></path>
+      <circle r="30" fill="var(--highlight)" stroke="#191a22"></circle>
+      <path d="M-18 1l17 3 8-20" stroke="#191a22" stroke-width="5"></path>
     </g>
-    <use href="#layer" y="73" style="--sheet:var(--tint)"></use>
+    <use href="#layer" y="73" style="--sheet:var(--accent)"></use>
     <g transform="matrix(1 .5 -1 .5 209 202)" stroke-width="3">
       <rect x="-40" y="-25" width="80" height="50" rx="4" fill="var(--bg-paper)"
       ></rect>
@@ -56,8 +56,8 @@
     <use href="#layer"></use>
     <g transform="matrix(1 .5 -1 .5 209 106)" stroke-width="3">
       <path d="M-51-20h25M-12-20h45M-36 0h46M-51 20h60M22 20h28"></path>
-      <path d="M23 0h28" stroke="var(--accent)" stroke-width="6"></path>
-      <circle cx="-50" cy="0" r="4" fill="var(--highlight)" stroke="#112d37"
+      <path d="M23 0h28" stroke="var(--highlight)" stroke-width="6"></path>
+      <circle cx="-50" cy="0" r="4" fill="var(--highlight)" stroke="#191a22"
       ></circle>
     </g>
     <path
@@ -68,7 +68,7 @@
       [106, 179, 252].map(y => (
         <g transform={`translate(335 ${y})`}>
           <path d="M0 0l27-14h14" />
-          <circle r="4" fill="var(--highlight)" stroke="#112d37" />
+          <circle r="4" fill="var(--highlight)" stroke="#191a22" />
         </g>
       ))
     }
@@ -90,7 +90,7 @@
     width: 100%;
     height: auto;
     fill: none;
-    --tint: color-mix(in srgb, var(--accent) 25%, var(--bg-paper));
     --sheet: var(--bg-paper);
+    --base-sheet: color-mix(in srgb, var(--accent) 16%, var(--bg-paper));
   }
 </style>
